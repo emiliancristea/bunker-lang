@@ -68,6 +68,9 @@ kernel TestRunner {
 
     fn main() -> i32 {
         let bkrc = env_or("BKRC", "./bkrc");
+        // Each test gets 60 seconds and 4 GiB of address space, so a runaway program fails its
+        // own test instead of exhausting the machine.
+        let limits = "ulimit -v 4194304; ";
         let run_flags = env_or("BKR_TEST_RUN_FLAGS", "");
         let only_run_tests = env_or("BKR_TEST_ONLY_RUN", "") == "1";
         let known_path = env_or("BKR_TEST_KNOWN_FAILURES", "tests/known_failures.txt");
@@ -123,7 +126,7 @@ kernel TestRunner {
 
                 if ends_with(name, "_BAD") {
                     bad_total = bad_total + 1;
-                    let status = command_status("timeout 60 " + bkrc + " check " + file + " > " + log_path + " 2>&1");
+                    let status = command_status(limits + "timeout 60 " + bkrc + " check " + file + " > " + log_path + " 2>&1");
                     ok = status != 0;
                     detail = "should be rejected by check";
                     if ok {
@@ -132,7 +135,7 @@ kernel TestRunner {
                 } else if hashmap_contains(expected, name) {
                     run_total = run_total + 1;
                     let want: i64 = hashmap_get(expected, name);
-                    command_status("timeout 60 " + bkrc + " run " + run_flags + " " + file + " > " + log_path + " 2>&1");
+                    command_status(limits + "timeout 60 " + bkrc + " run " + run_flags + " " + file + " > " + log_path + " 2>&1");
                     let mut got = "";
                     if file_exists(log_path) {
                         got = last_result_line(read_file(log_path));
@@ -148,7 +151,7 @@ kernel TestRunner {
                     }
                 } else {
                     check_total = check_total + 1;
-                    let status = command_status("timeout 60 " + bkrc + " check " + file + " > " + log_path + " 2>&1");
+                    let status = command_status(limits + "timeout 60 " + bkrc + " check " + file + " > " + log_path + " 2>&1");
                     ok = status == 0;
                     detail = "check failed";
                     if ok {

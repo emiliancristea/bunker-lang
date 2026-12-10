@@ -339,10 +339,20 @@
         let name_idx: i64 = ast_let_ref_name_idx(stmt_ref);
         cgen_add_local_type_ref(state, name_idx, kind);
         if ast_optional_is_some(type_node) {
+            cgen_set_local_type_handle_ref(state, type_node);
             type_graph_maybe_add_array_type_ref(state, name_idx, ast_type_ref_from_handle(type_node));
         } else if ast_optional_is_some(init) {
             let init_ref: AstExprRef = ast_expr_ref_from_handle(init);
             let init_kind_val: i64 = ast_expr_ref_kind(init_ref);
+            // An unannotated local takes the type its initializer is known to have.
+            let init_struct_idx: i64 = c_expr_struct_name_idx(state, init_ref);
+            if init_struct_idx >= 0 {
+                cgen_set_local_struct_idx_ref(state, init_struct_idx);
+            }
+            let init_type_ref: AstTypeRef = c_expr_declared_type_ref(state, init_ref);
+            if ast_type_ref_is_some(init_type_ref) {
+                cgen_set_local_type_handle_ref(state, ast_type_ref_to_optional_handle(init_type_ref));
+            }
             if init_kind_val == NODE_ARRAY_LIT {
                 let elements_ref: AstNodeListRef = ast_array_lit_ref_elements_ref(init_ref);
                 let array_len: i64 = ast_node_list_ref_count(elements_ref);
@@ -453,6 +463,7 @@
             }
             cgen_add_local_type_ref(state, param_name_idx, param_kind);
             if ast_optional_is_some(param_type) {
+                cgen_set_local_type_handle_ref(state, param_type);
                 type_graph_maybe_add_array_type_ref(state, param_name_idx, ast_type_ref_from_handle(param_type));
             }
             i = i + 1;

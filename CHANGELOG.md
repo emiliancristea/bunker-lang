@@ -32,6 +32,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`let` bindings are immutable**; reassigning needs `let mut`. The parser now records `mut`. 765 declarations across the compiler, runtime, test runner and tests were migrated.
 
 ### Fixed
+- **Collection element types through fields and calls.** The typechecker and C backend now record each local's declared type (and, for unannotated locals, the type of the initializer), so `vec_get(s.names, i) == name` compares strings, `vec_get(s.spans, 0).start` reads a field of a boxed struct, and `let x = make_state()` knows its struct. Enum-typed fields and elements infer as integers. Natively, `Vec<Struct>` elements are typed as their struct.
+- The test runner limits each test to 4 GiB of address space as well as 60 seconds, so a runaway test program fails its own test instead of exhausting the machine.
 - **Block-scoped `defer` on the C backend** too: deferred statements run when their block ends and on `return`, `?`, `break` and `continue`, each in its own C block (deferred `let`s used to be redeclared in one scope).
 - A user function named like a builtin (for example its own `int_to_string`) now shadows the builtin on the C backend instead of colliding with `runtime.h`.
 - `!s.ok` and `-p.x` parsed as `(!s).ok` and `(-p).x`; unary operators and `copy` now apply to the whole postfix expression.

@@ -529,6 +529,13 @@
             return "$str";
         }
         if kind == TYPE_VEC {
+            // Vec<Struct> records the element struct: "$vecs:Name"
+            if ast_type_ref_generic_payload(type_ref) == TYPE_STRUCT {
+                let elem_name = x86_name(st, ast_type_ref_generic_aux(type_ref));
+                if hashmap_contains(st.struct_names, elem_name) {
+                    return "$vecs:" + elem_name;
+                }
+            }
             return "$vec:" + x86_kind_code(ast_type_ref_generic_payload(type_ref));
         }
         if kind == TYPE_MAP {
@@ -702,6 +709,10 @@
             if ast_node_list_ref_count(args_ref) > 0 {
                 let first_ty = x86_expr_type(st, ast_expr_ref_from_handle(ast_node_list_ref_get_handle(args_ref, 0)));
                 if name == "vec_get" || name == "vec_pop" {
+                    if starts_with(first_ty, "$vecs:") {
+                        // Elements are pointers to boxed struct copies: the value is an address
+                        return substring(first_ty, 6, len(first_ty));
+                    }
                     return x86_desc_part(first_ty, "$vec:", 0);
                 }
                 if name == "hashmap_get" {
