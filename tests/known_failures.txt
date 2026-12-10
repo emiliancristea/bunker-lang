@@ -8,7 +8,6 @@
 11_shell_calls_kernel_i64
 129_unit_type
 12_kernel_i64_promotion
-133_labeled_loops
 134_panic_abort_policy
 138_never_type
 139_nested_patterns
@@ -26,7 +25,6 @@
 231_sandbox_security_bounds
 233_borrow_handle_wrappers
 239_generic_structural_constraints
-241_unicode_byte_semantics
 244_collection_iterators
 247_diagnostics_builder
 248_cli_argument_parser

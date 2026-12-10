@@ -72,6 +72,47 @@
         return -1;
     }
 
+    // \u{H...} at pos (the backslash): the Unicode scalar value, or -1 when malformed, a
+    // surrogate (D800-DFFF) or above 10FFFF. Writes the escape length into out_len[0].
+    fn unicode_escape_value(source: str, pos: i64, out_len: Vec<i64>) -> i64 {
+        vec_set(out_len, 0, 2);
+        if char_code_at(source, pos + 2) != 123 {
+            return -1;
+        }
+        let mut value: i64 = 0;
+        let mut digits: i64 = 0;
+        let mut i = pos + 3;
+        while hex_digit_value(char_code_at(source, i)) >= 0 && digits < 6 {
+            value = value * 16 + hex_digit_value(char_code_at(source, i));
+            digits = digits + 1;
+            i = i + 1;
+        }
+        if digits == 0 || char_code_at(source, i) != 125 {
+            return -1;
+        }
+        vec_set(out_len, 0, i + 1 - pos);
+        if value > 1114111 || (value >= 55296 && value <= 57343) {
+            return -1;
+        }
+        return value;
+    }
+
+    // UTF-8 encoding of a Unicode scalar value.
+    fn utf8_encode(cp: i64) -> str {
+        if cp < 128 {
+            return from_char_code(cp);
+        }
+        if cp < 2048 {
+            return from_char_code(192 + (cp >> 6)) + from_char_code(128 + (cp & 63));
+        }
+        if cp < 65536 {
+            return from_char_code(224 + (cp >> 12)) + from_char_code(128 + ((cp >> 6) & 63)) +
+                from_char_code(128 + (cp & 63));
+        }
+        return from_char_code(240 + (cp >> 18)) + from_char_code(128 + ((cp >> 12) & 63)) +
+            from_char_code(128 + ((cp >> 6) & 63)) + from_char_code(128 + (cp & 63));
+    }
+
     fn intern_name(names: Vec<str>, word: str) -> i64 {
         let mut i: i64 = 0;
         while i < vec_len(names) {
@@ -198,7 +239,16 @@
                             str_val = str_val + substring(source, run_start, pos);
                         }
                         let mut code = decode_escape(source, pos, esc_len);
-                        if code < 0 {
+                        let mut multibyte = false;
+                        if char_code_at(source, pos + 1) == 117 {
+                            code = unicode_escape_value(source, pos, esc_len);
+                            multibyte = code > 0;
+                        }
+                        if multibyte {
+                            if !truncated {
+                                str_val = str_val + utf8_encode(code);
+                            }
+                        } else if code < 0 {
                             valid = false;
                         } else if code == 0 {
                             truncated = true;
@@ -231,6 +281,22 @@
                 handled = true;
             }
 
+            // Loop label: 'name not followed by a closing quote
+            if !handled && c == 39 && pos + 1 < src_len && is_alpha(char_code_at(source, pos + 1)) {
+                let mut end = pos + 1;
+                while end < src_len && is_alnum(char_code_at(source, end)) {
+                    end = end + 1;
+                }
+                if char_code_at(source, end) != 39 {
+                    let label = substring(source, pos + 1, end);
+                    pos = end;
+                    vec_push(tokens, TokenKind.Label);
+                    vec_push(tokens, intern_name(names, label));
+                    vec_push(tokens, pos);
+                    handled = true;
+                }
+            }
+
             // Character literal: 'x' or an escape, an integer with the byte value
             if !handled && c == 39 {
                 let mut code: i64 = -1;
@@ -238,7 +304,11 @@
                 let esc_len: Vec<i64> = vec_new();
                 vec_push(esc_len, 2);
                 if pos + 1 < src_len && char_code_at(source, pos + 1) == 92 {
-                    code = decode_escape(source, pos + 1, esc_len);
+                    if char_code_at(source, pos + 2) == 117 {
+                        code = unicode_escape_value(source, pos + 1, esc_len);
+                    } else {
+                        code = decode_escape(source, pos + 1, esc_len);
+                    }
                     char_len = vec_get(esc_len, 0);
                 } else if pos + 1 < src_len {
                     code = char_code_at(source, pos + 1);

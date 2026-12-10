@@ -3203,6 +3203,18 @@
         return vec_get(arg_list, arg);
     }
 
+    // Loop labels ('outer: while ..., break 'outer;) are stored as name_idx + 1 in an extra
+    // word of the loop or break/continue node; 0 means unlabeled.
+    fn ast_stmt_ref_set_label(stmt_ref: AstStmtRef, label_idx: i64) -> AstStmtRef {
+        ast_node_set_extra_word(ast_stmt_node_from_ref(stmt_ref), AST_NODE_DATA_START + 8, label_idx + 1);
+        return stmt_ref;
+    }
+
+    // Label name index of a loop or break/continue statement, or -1.
+    fn ast_stmt_ref_label(stmt_ref: AstStmtRef) -> i64 {
+        return ast_node_extra_word(ast_stmt_node_from_ref(stmt_ref), AST_NODE_DATA_START + 8) - 1;
+    }
+
     // `let mut` is recorded as one extra word after the packed AstLet fields.
     fn ast_let_ref_set_mutable(stmt_ref: AstStmtRef) -> AstStmtRef {
         let node: Vec<i64> = ast_stmt_node_from_ref(stmt_ref);
