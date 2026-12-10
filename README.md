@@ -285,7 +285,7 @@ view MyView {
 - [x] Stage1/stage2 self-compilation for the supported bootstrap subset (CI-certified on `main`)
 - [ ] **258 / 309 tests really pass** (`./bkrc run tools/test_runner.bkr`), including all 81 programs that must be rejected. The other 51 are listed in `tests/known_failures.txt`; earlier "320 passing" counts came from a runner that marked every test as passed
 - [x] Semantic checks (`self-host/modules/semantic.bkr`): immutable `let` bindings (`let mut` to reassign), use-after-move for structs and arrays, unknown enum variants, enum pattern arity, typed Vec/HashMap/Result values, integers used as collection handles, unknown methods, struct update base types, match arms without values
-- [x] String and character escapes (`\n \t \r \0 \\ \\" \' \xHH \u{H...}`, UTF-8 encoded); unknown escapes, surrogates and stray characters are errors
+- [x] String and character escapes (`\n \t \r \0 \\ \" \' \xHH \u{H...}`, UTF-8 encoded); unknown escapes, surrogates and stray characters are errors
 - [x] Labeled loops (`'outer: while ...`, `break 'outer;`, `continue 'outer;`) and bare `{ ... }` block statements
 - [x] Kernel unit enums (`enum Color { Red, Green }`, `Color.Red`, exhaustive match)
 - [x] Self-host unit-enum match exhaustiveness (`non_exhaustive_match` / `BKR_SELF_EXHAUSTIVENESS`)
