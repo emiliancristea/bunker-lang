@@ -1,40 +1,45 @@
 ---
 name: Bug report
-about: Create a report to help us improve
+about: Report a compiler, runtime, soundness, or test-harness issue
 title: '[BUG] '
 labels: bug
 assignees: ''
 ---
 
-## Description
-A clear and concise description of what the bug is.
+## Summary
+A concise description of the bug.
+
+- [ ] This is a soundness, type-safety, memory-safety, or verification-bypass bug (see `docs/SOUNDNESS_LEDGER.md` and `docs/THREAT_MODEL.md`).
 
 ## To Reproduce
-Steps to reproduce the behavior:
-1. Create a file with this content: `...`
-2. Run command: `bunker-cli ...`
-3. See error
+1. Build `bkrc` (`bootstrap\build.bat` on Windows or `bash bootstrap/build.sh` on POSIX).
+2. Create a minimal `.bkr` reproducer (please use a neutral filename, not `*_BAD.bkr`).
+3. Run command:
+   ```bash
+   ./bkrc check repro.bkr
+   # or: ./bkrc compile repro.bkr -o repro.c
+   # or: ./bkrc run repro.bkr
+   ```
+
+## Minimal Reproducer
+```bunker
+// Minimal .bkr source
+```
 
 ## Expected Behavior
-A clear and concise description of what you expected to happen.
+What you expected `bkrc` (or the compiled binary / certificate checker) to do.
 
 ## Actual Behavior
-What actually happened.
-
-## Code Sample
-```bunker
-// Your .bkr code here
-```
-
-## Error Message
-```
-Paste the full error message here
+What actually happened, including exit code and full stdout/stderr output:
+```text
+Paste full diagnostic / compiler / runtime output here
 ```
 
 ## Environment
-- OS: [e.g., Windows 11, Ubuntu 22.04, macOS 14]
-- Rust version: [e.g., 1.75.0]
-- Bunker version: [e.g., 0.1.0]
+- OS: [e.g., Windows 11 x64, Ubuntu 24.04 x64, macOS 15 arm64]
+- Host C11 compiler: [e.g., MSVC 19.44, Clang 19, GCC 14]
+- Git commit (`git rev-parse --short HEAD`):
+- `bootstrap/bkrc-stage1.c` SHA-256 (if modified):
 
 ## Additional Context
-Add any other context about the problem here.
+Add any generated C excerpt, minimal failing counterexample, or related issue links.

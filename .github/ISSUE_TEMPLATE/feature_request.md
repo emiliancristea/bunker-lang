@@ -1,28 +1,25 @@
 ---
 name: Feature request
-about: Suggest an idea for Bunker
+about: Propose a language, verification, backend, or tooling improvement
 title: '[FEATURE] '
 labels: enhancement
 assignees: ''
 ---
 
 ## Problem Statement
-A clear and concise description of what problem this feature would solve.
-Ex. I'm always frustrated when [...]
+Describe the engineering or verification problem this proposal solves, and how it relates to `ROADMAP.md` or `docs/ISG_LEAD_ARCHITECTURE.md`.
 
-## Proposed Solution
-A clear and concise description of what you want to happen.
+## Proposed Design
+Describe the proposed syntax, semantics, TCB impact (if any), and acceptance criteria.
 
 ## Example Code
 ```bunker
-// Show how the feature would be used
+// Minimal example showing the proposed feature
 ```
 
 ## Alternatives Considered
-A description of any alternative solutions or features you've considered.
+Describe alternative designs and why they were rejected.
 
-## Additional Context
-Add any other context, references to other languages, or screenshots about the feature request here.
-
-## Implementation Notes
-If you have ideas about how this could be implemented, add them here.
+## Verification & TCB Impact
+- Does this expand the trusted computing base (`docs/THREAT_MODEL.md`)?
+- How will correctness and negative rejection be tested end-to-end (including neutral-filename negative tests)?

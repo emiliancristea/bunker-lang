@@ -4,8 +4,10 @@ bkrc.exe
 *.o
 *.obj
 tests/*.o
+.bkr-cache/
 
-# IDE
+# IDE and local tool state
+.claude/
 .idea/
 .vscode/
 *.swp
@@ -14,9 +16,6 @@ tests/*.o
 # OS
 .DS_Store
 Thumbs.db
-
-# Factory AI
-.factory/
 
 # Local scratch and test output files
 test_output.txt
