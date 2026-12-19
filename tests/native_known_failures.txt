@@ -1,7 +1,6 @@
 # Run tests that do not yet pass on the native x86-64 backend (bkrc run --native).
 # Same rules as known_failures.txt: remove a test here once it passes.
 129_unit_type
-133_labeled_loops
 134_panic_abort_policy
 139_nested_patterns
 185_higher_order_functions
@@ -15,7 +14,6 @@
 231_sandbox_security_bounds
 233_borrow_handle_wrappers
 239_generic_structural_constraints
-241_unicode_byte_semantics
 244_collection_iterators
 247_diagnostics_builder
 248_cli_argument_parser

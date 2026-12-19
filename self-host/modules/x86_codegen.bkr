@@ -63,6 +63,8 @@
         // and the defer depth at the start of each enclosing loop
         defers: Vec<i64>,
         loop_defer_marks: Vec<i64>,
+        // Label name index of each enclosing loop (-1 when unlabeled)
+        loop_labels: Vec<i64>,
         // Per local: 1 when the slot holds a pointer to the value (by-reference array param)
         local_refs: Vec<i64>,
         // Type alias name -> target type handle
@@ -119,6 +121,7 @@
             cur_ret: cur_ret,
             defers: vec_new(),
             loop_defer_marks: vec_new(),
+            loop_labels: vec_new(),
             local_refs: vec_new(),
             aliases: hashmap_new(),
             str_fix_pos: vec_new(),
@@ -1919,7 +1922,14 @@
         vec_set(st.counters, 2, id + 1);
         vec_push(st.loop_stack, id);
         vec_push(st.loop_defer_marks, vec_len(st.defers));
+        vec_push(st.loop_labels, -1);
         return id;
+    }
+
+    // Label the innermost loop (called right after x86_begin_loop).
+    fn x86_label_loop(st: X86State, stmt_ref: AstStmtRef) -> bool {
+        vec_set(st.loop_labels, vec_len(st.loop_labels) - 1, ast_stmt_ref_label(stmt_ref));
+        return true;
     }
 
     fn x86_patch_loop_jumps(st: X86State, positions: Vec<i64>, owners: Vec<i64>, id: i64, target: i64) -> bool {
@@ -1939,6 +1949,7 @@
         x86_patch_loop_jumps(st, st.break_fix_pos, st.break_fix_loop, id, break_target);
         vec_pop(st.loop_stack);
         vec_pop(st.loop_defer_marks);
+        vec_pop(st.loop_labels);
         return true;
     }
 
@@ -2078,6 +2089,7 @@
 
         if kind == NODE_WHILE {
             let id = x86_begin_loop(st);
+            x86_label_loop(st, stmt_ref);
             let top = x86_pos(st);
             x86_gen_expr_handle(st, ast_while_ref_cond_handle(stmt_ref));
             let to_end = x86_jz_fwd(st);
@@ -2090,6 +2102,7 @@
 
         if kind == NODE_LOOP {
             let id = x86_begin_loop(st);
+            x86_label_loop(st, stmt_ref);
             let top = x86_pos(st);
             x86_gen_block(st, ast_loop_ref_body_ref(stmt_ref));
             x86_jmp_back(st, top);
@@ -2107,6 +2120,7 @@
             x86_store_local(st, var_offset);
 
             let id = x86_begin_loop(st);
+            x86_label_loop(st, stmt_ref);
             let top = x86_pos(st);
             // rax = i; rcx = end; cmp; exit when i >= end (or i > end when inclusive)
             x86_load_local(st, var_offset);
@@ -2136,11 +2150,19 @@
         }
 
         if kind == NODE_BREAK || kind == NODE_CONTINUE {
-            let id = x86_current_loop(st);
-            if id < 0 {
-                return x86_fail(st, "break or continue outside a loop");
+            // Innermost loop, or the loop carrying the label
+            let mut level = vec_len(st.loop_stack) - 1;
+            let label_idx = ast_stmt_ref_label(stmt_ref);
+            if label_idx >= 0 {
+                while level >= 0 && vec_get(st.loop_labels, level) != label_idx {
+                    level = level - 1;
+                }
             }
-            x86_run_defers(st, vec_get(st.loop_defer_marks, vec_len(st.loop_defer_marks) - 1));
+            if level < 0 {
+                return x86_fail(st, "break or continue outside a loop with that label");
+            }
+            let id = vec_get(st.loop_stack, level);
+            x86_run_defers(st, vec_get(st.loop_defer_marks, level));
             let pos = x86_jmp_fwd(st);
             if kind == NODE_BREAK {
                 vec_push(st.break_fix_pos, pos);

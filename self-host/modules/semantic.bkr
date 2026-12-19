@@ -17,6 +17,7 @@
     //   unknown_attribute           an attribute name the language does not define
     //   unsupported_language_version  #![version = "..."] other than the supported "1.0"
     //   must_use_ignored            calling a #[must_use] function as a bare statement
+    //   unknown_loop_label          break 'l / continue 'l without an enclosing loop labeled 'l
     //   comptime_evaluation_error   a comptime call with constant arguments fails at compile
     //                               time (division by zero, recursion or step limit)
     //
@@ -41,6 +42,7 @@
         fn_ret: HashMap<str, str>,
         must_use: HashMap<str, i64>,
         comptime_fns: HashMap<str, i64>,
+        loop_labels: Vec<i64>,
         l_name: Vec<str>,
         l_desc: Vec<str>,
         l_mut: Vec<i64>,
@@ -822,11 +824,27 @@
 
         if kind == NODE_WHILE {
             sem_walk_handle(st, ast_while_ref_cond_handle(stmt_ref), true);
-            return sem_walk_block(st, ast_while_ref_body_ref(stmt_ref));
+            vec_push(st.loop_labels, ast_stmt_ref_label(stmt_ref));
+            sem_walk_block(st, ast_while_ref_body_ref(stmt_ref));
+            vec_pop(st.loop_labels);
+            return true;
         }
 
         if kind == NODE_LOOP {
-            return sem_walk_block(st, ast_loop_ref_body_ref(stmt_ref));
+            vec_push(st.loop_labels, ast_stmt_ref_label(stmt_ref));
+            sem_walk_block(st, ast_loop_ref_body_ref(stmt_ref));
+            vec_pop(st.loop_labels);
+            return true;
+        }
+
+        if (kind == NODE_BREAK || kind == NODE_CONTINUE) && ast_stmt_ref_label(stmt_ref) >= 0 {
+            let label_idx = ast_stmt_ref_label(stmt_ref);
+            if !vec_contains(st.loop_labels, label_idx) {
+                return sem_error(st, "unknown_loop_label", "'" + sem_name(st, label_idx), ast_node_ref_from_stmt_ref(stmt_ref),
+                    "a label of an enclosing loop", "'" + sem_name(st, label_idx),
+                    "Label an enclosing loop with '" + sem_name(st, label_idx) + ": or use an existing label.");
+            }
+            return true;
         }
 
         if kind == NODE_FOR {
@@ -834,7 +852,9 @@
             sem_walk_handle(st, ast_for_ref_end_handle(stmt_ref), true);
             let mark = sem_mark(st);
             sem_bind(st, sem_name(st, ast_for_ref_name_idx(stmt_ref)), "i", true);
+            vec_push(st.loop_labels, ast_stmt_ref_label(stmt_ref));
             sem_walk_block(st, ast_for_ref_body_ref(stmt_ref));
+            vec_pop(st.loop_labels);
             return sem_restore(st, mark);
         }
 
@@ -907,6 +927,7 @@
             fn_ret: hashmap_new(),
             must_use: hashmap_new(),
             comptime_fns: hashmap_new(),
+            loop_labels: vec_new(),
             l_name: vec_new(),
             l_desc: vec_new(),
             l_mut: vec_new(),

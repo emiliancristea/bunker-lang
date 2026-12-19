@@ -2355,8 +2355,10 @@
             cgen_emit_ref(state, "while (" + gen_c_expr_ref(state, cond_ref) + ") {");
             cgen_indent_ref(state);
             gen_c_loop_body_ref(state, body_ref);
+            gen_c_loop_label_ref(state, stmt_ref, "continue");
             cgen_dedent_ref(state);
             cgen_emit_ref(state, "}");
+            gen_c_loop_label_ref(state, stmt_ref, "break");
             return state;
         }
 
@@ -2377,8 +2379,10 @@
             cgen_indent_ref(state);
             cgen_add_local_type_ref(state, name_idx, TYPE_I64);
             gen_c_loop_body_ref(state, body_ref);
+            gen_c_loop_label_ref(state, stmt_ref, "continue");
             cgen_dedent_ref(state);
             cgen_emit_ref(state, "}");
+            gen_c_loop_label_ref(state, stmt_ref, "break");
             return state;
         }
 
@@ -2387,8 +2391,10 @@
             cgen_emit_ref(state, "while (BKR_TRUE) {");
             cgen_indent_ref(state);
             gen_c_loop_body_ref(state, body_ref);
+            gen_c_loop_label_ref(state, stmt_ref, "continue");
             cgen_dedent_ref(state);
             cgen_emit_ref(state, "}");
+            gen_c_loop_label_ref(state, stmt_ref, "break");
             return state;
         }
 
@@ -2407,13 +2413,21 @@
 
         if node_type == NODE_BREAK {
             gen_c_emit_defers_ref(state, cgen_defers_ref(state), 0, true);
-            cgen_emit_ref(state, "break;");
+            if ast_stmt_ref_label(stmt_ref) >= 0 {
+                cgen_emit_ref(state, "goto bkr_break_" + int_to_string(ast_stmt_ref_label(stmt_ref)) + ";");
+            } else {
+                cgen_emit_ref(state, "break;");
+            }
             return state;
         }
 
         if node_type == NODE_CONTINUE {
             gen_c_emit_defers_ref(state, cgen_defers_ref(state), 0, true);
-            cgen_emit_ref(state, "continue;");
+            if ast_stmt_ref_label(stmt_ref) >= 0 {
+                cgen_emit_ref(state, "goto bkr_continue_" + int_to_string(ast_stmt_ref_label(stmt_ref)) + ";");
+            } else {
+                cgen_emit_ref(state, "continue;");
+            }
             return state;
         }
 
@@ -2503,6 +2517,15 @@
                 cgen_emit_ref(target, "}");
             }
             d = d - 1;
+        }
+        return true;
+    }
+
+    // Labeled loops: `continue 'l` jumps to the end of the body, `break 'l` past the loop.
+    fn gen_c_loop_label_ref(state: CgenStateRef, stmt_ref: AstStmtRef, which: str) -> bool {
+        let label_idx: i64 = ast_stmt_ref_label(stmt_ref);
+        if label_idx >= 0 {
+            cgen_emit_ref(state, "bkr_" + which + "_" + int_to_string(label_idx) + ": ;");
         }
         return true;
     }
