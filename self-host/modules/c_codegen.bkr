@@ -673,12 +673,13 @@
                 if cgen_is_enum_name_ref(state, ast_expr_ref_name_idx(base_ref)) {
                     return TYPE_I64;
                 }
-                let mut struct_name_idx: i64 = cgen_lookup_local_struct_name_idx_ref(state, ast_expr_ref_name_idx(base_ref));
-                if struct_name_idx >= 0 {
-                    let field_type_ref: AstTypeRef = cgen_lookup_struct_field_type_info_ref(state, struct_name_idx, ast_field_access_ref_name_idx(expr_ref));
-                    if ast_type_ref_is_some(field_type_ref) {
-                        return ast_type_ref_kind_value(field_type_ref);
-                    }
+            }
+            // Any base whose struct type is known: locals, params, fields, calls, collection reads.
+            let base_struct_idx: i64 = c_expr_struct_name_idx(state, base_ref);
+            if base_struct_idx >= 0 {
+                let field_type_ref: AstTypeRef = cgen_lookup_struct_field_type_info_ref(state, base_struct_idx, ast_field_access_ref_name_idx(expr_ref));
+                if ast_type_ref_is_some(field_type_ref) {
+                    return c_type_ref_value_kind(state, field_type_ref);
                 }
             }
             return TYPE_UNKNOWN;
@@ -816,14 +817,34 @@
             if raw == "Ok" || raw == "Err" {
                 return TYPE_RESULT;
             }
-            if raw == "vec_get" || raw == "vec_pop" {
+            if raw == "vec_get" || raw == "vec_pop" || raw == "hashmap_get" {
                 let args_ref: AstNodeListRef = ast_call_ref_args_ref(expr_ref);
                 if ast_node_list_ref_count(args_ref) > 0 {
                     let v_arg: AstExprRef = ast_expr_ref_from_handle(ast_node_list_ref_get_handle(args_ref, 0));
-                    if ast_expr_ref_kind(v_arg) == NODE_IDENT {
+                    if raw != "hashmap_get" && ast_expr_ref_kind(v_arg) == NODE_IDENT {
                         let elem_k: i64 = cgen_lookup_array_elem_type_ref(state, ast_ident_ref_name_idx(v_arg));
                         if elem_k != TYPE_UNKNOWN && elem_k != 0 {
                             return elem_k;
+                        }
+                    }
+                    // Otherwise use the collection's declared type (struct fields, params, calls).
+                    let coll_ref: AstTypeRef = c_expr_declared_type_ref(state, v_arg);
+                    if ast_type_ref_is_some(coll_ref) {
+                        let coll_kind: i64 = ast_type_ref_kind_value(coll_ref);
+                        if raw != "hashmap_get" && coll_kind == TYPE_VEC {
+                            let elem_kind: i64 = ast_type_ref_array_elem_kind_value(coll_ref);
+                            if elem_kind == TYPE_STRUCT && cgen_is_enum_name_ref(state, ast_type_ref_generic_aux(coll_ref)) {
+                                return TYPE_I64;
+                            }
+                            if elem_kind != TYPE_UNKNOWN && elem_kind != 0 {
+                                return elem_kind;
+                            }
+                        }
+                        if raw == "hashmap_get" && coll_kind == TYPE_MAP {
+                            let value_kind: i64 = ast_type_ref_generic_aux(coll_ref);
+                            if value_kind > 0 && value_kind != TYPE_UNKNOWN {
+                                return value_kind;
+                            }
                         }
                     }
                 }
@@ -1387,6 +1408,48 @@
         return result;
     }
 
+    // Declared type of an expression where one is written down: an annotated local or
+    // parameter, a struct field, or a function's return type. Handle 0 when unknown.
+    fn c_expr_declared_type_ref(state: CgenStateRef, expr_ref: AstExprRef) -> AstTypeRef {
+        let kind: i64 = ast_expr_ref_kind(expr_ref);
+        if kind == NODE_IDENT {
+            return ast_type_ref_from_handle(cgen_lookup_local_type_handle_ref(state, ast_expr_ref_name_idx(expr_ref)));
+        }
+        if kind == NODE_FIELD_ACCESS {
+            let base_idx: i64 = c_expr_struct_name_idx(state, ast_expr_ref_from_handle(ast_field_access_ref_base_handle(expr_ref)));
+            if base_idx >= 0 {
+                return cgen_lookup_struct_field_type_info_ref(state, base_idx, ast_field_access_ref_name_idx(expr_ref));
+            }
+        }
+        if kind == NODE_CALL {
+            let name_idx: i64 = ast_call_ref_name_idx(expr_ref);
+            if !cgen_is_struct_name_ref(state, name_idx) {
+                return cgen_lookup_fn_ret_type_info_ref(state, name_idx);
+            }
+        }
+        return ast_type_ref_from_handle(0);
+    }
+
+    // Kind of a value of the declared type; enum values are integers (tag-packed i64).
+    fn c_type_ref_value_kind(state: CgenStateRef, type_ref: AstTypeRef) -> i64 {
+        let kind: i64 = ast_type_ref_kind_value(type_ref);
+        if kind == TYPE_STRUCT && cgen_is_enum_name_ref(state, ast_type_ref_struct_name_idx_value(type_ref)) {
+            return TYPE_I64;
+        }
+        return kind;
+    }
+
+    // Struct index of a declared type, or -1 when it is not a struct (enums included).
+    fn c_type_ref_struct_idx(state: CgenStateRef, type_ref: AstTypeRef) -> i64 {
+        if ast_type_ref_is_some(type_ref) && ast_type_ref_kind_value(type_ref) == TYPE_STRUCT {
+            let s_idx: i64 = ast_type_ref_struct_name_idx_value(type_ref);
+            if cgen_is_struct_name_ref(state, s_idx) {
+                return s_idx;
+            }
+        }
+        return -1;
+    }
+
     // Struct name index of a struct-valued expression, or -1 when it cannot be determined.
     fn c_expr_struct_name_idx(state: CgenStateRef, expr_ref: AstExprRef) -> i64 {
         let kind: i64 = ast_expr_ref_kind(expr_ref);
@@ -1394,20 +1457,36 @@
             return ast_struct_lit_ref_name_idx(expr_ref);
         }
         if kind == NODE_IDENT {
-            return cgen_lookup_local_struct_name_idx_ref(state, ast_expr_ref_name_idx(expr_ref));
+            let local_idx: i64 = cgen_lookup_local_struct_name_idx_ref(state, ast_expr_ref_name_idx(expr_ref));
+            if local_idx >= 0 {
+                return local_idx;
+            }
+            return c_type_ref_struct_idx(state, c_expr_declared_type_ref(state, expr_ref));
+        }
+        if kind == NODE_FIELD_ACCESS {
+            return c_type_ref_struct_idx(state, c_expr_declared_type_ref(state, expr_ref));
         }
         if kind == NODE_CALL {
             let name_idx: i64 = ast_call_ref_name_idx(expr_ref);
             if cgen_is_struct_name_ref(state, name_idx) {
                 return name_idx;
             }
-            let ret_ref: AstTypeRef = cgen_lookup_fn_ret_type_info_ref(state, name_idx);
-            if ast_type_ref_is_some(ret_ref) && ast_type_ref_kind_value(ret_ref) == TYPE_STRUCT {
-                let s_idx: i64 = ast_type_ref_struct_name_idx_value(ret_ref);
-                if cgen_is_struct_name_ref(state, s_idx) {
-                    return s_idx;
+            let names: Vec<str> = cgen_names_ref(state);
+            let raw: str = name_from_table(names, name_idx);
+            let args_ref: AstNodeListRef = ast_call_ref_args_ref(expr_ref);
+            if (raw == "vec_get" || raw == "vec_pop") && ast_node_list_ref_count(args_ref) > 0 {
+                // Vec<Struct>: the element struct is recorded as the type's generic aux
+                let coll_ref: AstTypeRef = c_expr_declared_type_ref(state, ast_expr_ref_from_handle(ast_node_list_ref_get_handle(args_ref, 0)));
+                if ast_type_ref_is_some(coll_ref) && ast_type_ref_kind_value(coll_ref) == TYPE_VEC &&
+                   ast_type_ref_array_elem_kind_value(coll_ref) == TYPE_STRUCT {
+                    let elem_idx: i64 = ast_type_ref_generic_aux(coll_ref);
+                    if cgen_is_struct_name_ref(state, elem_idx) {
+                        return elem_idx;
+                    }
                 }
+                return -1;
             }
+            return c_type_ref_struct_idx(state, cgen_lookup_fn_ret_type_info_ref(state, name_idx));
         }
         return -1;
     }
@@ -1431,6 +1510,13 @@
         let result = gen_c_expr_ref(state, init_ref);
         if ast_optional_is_some(type_node) && type_node_kind_ref(ast_type_ref_from_handle(type_node)) == TYPE_STR && is_raw_payload_call_ref(state, init_ref) {
             return "(bkr_str)(intptr_t)(" + result + ")";
+        }
+        if ast_optional_is_none(type_node) && is_raw_payload_call_ref(state, init_ref) {
+            let unannotated_idx: i64 = c_expr_struct_name_idx(state, init_ref);
+            if unannotated_idx >= 0 {
+                let unannotated_ty: str = name_to_c_ref(state, unannotated_idx);
+                return "(*(" + unannotated_ty + "*)(intptr_t)(" + result + "))";
+            }
         }
         if ast_optional_is_some(type_node) && is_raw_payload_call_ref(state, init_ref) {
             // A struct read back from a collection: copy it out of its boxed storage.
@@ -1617,6 +1703,14 @@
                 let tag: i64 = cgen_enum_variant_tag_ref(state, enum_name, fname_str);
                 if tag >= 0 {
                     return int_to_string(tag);
+                }
+            }
+            if is_raw_payload_call_ref(state, base_ref) {
+                // A struct read from a collection is stored boxed: dereference the copy.
+                let boxed_idx: i64 = c_expr_struct_name_idx(state, base_ref);
+                if boxed_idx >= 0 {
+                    let boxed_ty: str = name_to_c_ref(state, boxed_idx);
+                    return "(*(" + boxed_ty + "*)(intptr_t)(" + gen_c_expr_ref(state, base_ref) + "))." + name_to_c_ref(state, field_name);
                 }
             }
             return gen_c_expr_ref(state, base_ref) + "." + name_to_c_ref(state, field_name);
@@ -2140,6 +2234,14 @@
                         }
                     }
                 }
+                if is_raw_payload_call_ref(state, ast_expr_ref_from_handle(init)) {
+                    // A struct read back from a collection (vec_get on a Vec<Struct>, ...)
+                    let read_idx: i64 = c_expr_struct_name_idx(state, ast_expr_ref_from_handle(init));
+                    if read_idx >= 0 {
+                        kind = TYPE_STRUCT;
+                        struct_name_idx = read_idx;
+                    }
+                }
             }
 
             let mut c_type = type_to_c(kind);
@@ -2168,6 +2270,14 @@
                 }
             } else {
                 cgen_add_local_type_ref(state, name_idx, kind);
+            }
+            if ast_optional_is_some(type_node) {
+                cgen_set_local_type_handle_ref(state, type_node);
+            } else if ast_optional_is_some(init) {
+                let init_type_ref: AstTypeRef = c_expr_declared_type_ref(state, ast_expr_ref_from_handle(init));
+                if ast_type_ref_is_some(init_type_ref) {
+                    cgen_set_local_type_handle_ref(state, ast_type_ref_to_optional_handle(init_type_ref));
+                }
             }
             return state;
         }
@@ -2476,6 +2586,7 @@
             } else {
                 cgen_add_local_type_ref(state, ast_param_ref_name_idx(param_ref), p_kind);
             }
+            cgen_set_local_type_handle_ref(state, ast_param_ref_type_handle(param_ref));
             if p_kind == TYPE_VEC {
                 let elem_k: i64 = ast_type_ref_array_elem_kind_value(p_type_ref);
                 if elem_k != TYPE_UNKNOWN && elem_k != 0 {

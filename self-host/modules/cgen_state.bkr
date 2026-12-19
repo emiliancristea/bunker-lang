@@ -51,6 +51,8 @@
         vec_push(state, defers as i64); // 15: defers
         vec_push(state, 0); // 16: temp_counter
         vec_push(state, local_struct_names as i64); // 17: local_struct_names
+        let local_type_handles: Vec<i64> = vec_new();
+        vec_push(state, local_type_handles as i64); // 18: declared type handle per local (0 = unknown)
         return cgen_state_ref_from_state(state);
     }
 
@@ -263,6 +265,10 @@
         if vec_len(state) > 17 {
             vec_set(state, 17, local_struct_names as i64);
         }
+        if vec_len(state) > 18 {
+            let local_type_handles: Vec<i64> = vec_new();
+            vec_set(state, 18, local_type_handles as i64);
+        }
         return state_ref;
     }
 
@@ -278,7 +284,52 @@
         vec_push(local_names, name_idx);
         vec_push(local_types, kind);
         vec_push(local_struct_names, -1);
+        vec_push(cgen_local_type_handles_ref(state_ref), 0);
         return state_ref;
+    }
+
+    fn cgen_local_type_handles_ref(state_ref: CgenStateRef) -> Vec<i64> {
+        let state: Vec<i64> = cgen_state_from_ref(state_ref);
+        if vec_len(state) <= 18 {
+            let none: Vec<i64> = vec_new();
+            return none;
+        }
+        return vec_get(state, 18) as Vec<i64>;
+    }
+
+    // Record the struct of the most recently added local.
+    fn cgen_set_local_struct_idx_ref(state_ref: CgenStateRef, struct_name_idx: i64) -> CgenStateRef {
+        let local_struct_names: Vec<i64> = cgen_local_struct_names_ref(state_ref);
+        if vec_len(local_struct_names) > 0 {
+            vec_set(local_struct_names, vec_len(local_struct_names) - 1, struct_name_idx);
+        }
+        return state_ref;
+    }
+
+    // Record the declared type (a type handle) of the most recently added local.
+    fn cgen_set_local_type_handle_ref(state_ref: CgenStateRef, type_handle: i64) -> CgenStateRef {
+        let handles: Vec<i64> = cgen_local_type_handles_ref(state_ref);
+        if vec_len(handles) > 0 {
+            vec_set(handles, vec_len(handles) - 1, type_handle);
+        }
+        return state_ref;
+    }
+
+    // Declared type handle of a local, or 0 when it was not annotated.
+    fn cgen_lookup_local_type_handle_ref(state_ref: CgenStateRef, name_idx: i64) -> i64 {
+        let local_names: Vec<i64> = cgen_local_names_ref(state_ref);
+        let handles: Vec<i64> = cgen_local_type_handles_ref(state_ref);
+        let mut i: i64 = vec_len(local_names) - 1;
+        while i >= 0 {
+            if vec_get(local_names, i) == name_idx {
+                if i < vec_len(handles) {
+                    return vec_get(handles, i);
+                }
+                return 0;
+            }
+            i = i - 1;
+        }
+        return 0;
     }
 
     fn cgen_add_local_struct_ref(state_ref: CgenStateRef, name_idx: i64, kind: i64, struct_name_idx: i64) -> CgenStateRef {
