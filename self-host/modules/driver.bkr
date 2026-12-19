@@ -1060,6 +1060,75 @@
         return tick + str_replace(text, tick, tick + from_char_code(92) + tick + tick) + tick;
     }
 
+    fn is_windows_host() -> bool {
+        return env_or("OS", "") == "Windows_NT";
+    }
+
+    fn host_quote(path: str) -> str {
+        if is_windows_host() {
+            return "\"" + str_replace(path, "/", "\\") + "\"";
+        }
+        return shell_quote(path);
+    }
+
+    // Reject characters that can escape a quoted cmd argument or expand during parsing.
+    fn windows_path_ok(path: str) -> bool {
+        return !contains(path, "\"") && !contains(path, "%") && !contains(path, "!") &&
+               !contains(path, from_char_code(13)) && !contains(path, from_char_code(10));
+    }
+
+    fn windows_compiler_command(cc: str, include_dir: str, stem: str, output: str) -> str {
+        let lower = str_to_lower(cc);
+        let source = host_quote(stem + ".c");
+        if lower == "cl" || lower == "cl.exe" || ends_with(lower, "\\cl.exe") || ends_with(lower, "/cl.exe") {
+            return host_quote(cc) + " /nologo /std:c11 /I " + host_quote(include_dir) + " " + source +
+                   " /Fo:" + host_quote(stem + ".obj") + " /Fe:" + host_quote(output);
+        }
+        return host_quote(cc) + " -std=c11 -I " + host_quote(include_dir) + " " + source + " -o " + host_quote(output);
+    }
+
+    fn host_compile(stem: str, output: str, include_dir: str) -> bool {
+        let log = stem + ".log";
+        let mut cc = env_or("BKR_CC", env_or("CC", ""));
+        let mut command = "";
+        if is_windows_host() {
+            if !windows_path_ok(cc) || !windows_path_ok(stem) || !windows_path_ok(output) || !windows_path_ok(include_dir) {
+                println("Error: unsupported Windows compiler or output path");
+                return false;
+            }
+            let mut setup = "";
+            if len(cc) == 0 { cc = "cl.exe"; }
+            // vcvars must run in the same process as the compiler.
+            let locator = env_or("ProgramFiles(x86)", "") + "/Microsoft Visual Studio/Installer/vswhere.exe";
+            if file_exists(locator) && windows_path_ok(locator) && !env_has("VCToolsInstallDir") {
+                let found = process_run(host_quote(locator) + " -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath");
+                if result_is_ok(found) {
+                    let vs_dir = trim(result_unwrap(found) as str);
+                    if len(vs_dir) > 0 && windows_path_ok(vs_dir) {
+                        setup = "call " + host_quote(vs_dir + "/VC/Auxiliary/Build/vcvars64.bat") + " >nul 2>&1 && ";
+                    }
+                }
+            }
+            command = "cmd /d /s /c \"" + setup + windows_compiler_command(cc, include_dir, stem, output) +
+                      " > " + host_quote(log) + " 2>&1\"";
+        } else {
+            if len(cc) == 0 { cc = "cc"; }
+            command = shell_quote(cc) + " -std=c11 -w -I " + shell_quote(include_dir) + " " + shell_quote(stem + ".c") +
+                      " -o " + shell_quote(output) + " -lm > " + shell_quote(log) + " 2>&1";
+        }
+        let status = process_run_status(command);
+        if is_windows_host() { file_remove(stem + ".obj"); }
+        if result_is_ok(status) && result_unwrap(status) == 0 && file_exists(output) {
+            file_remove(log);
+            return true;
+        }
+        if file_exists(log) {
+            print(read_file(log));
+            file_remove(log);
+        }
+        return false;
+    }
+
     fn runtime_include_dir() -> str {
         let configured = env_or("BKR_RUNTIME_DIR", "");
         if len(configured) > 0 {
@@ -1192,6 +1261,7 @@
         println("Usage: bkrc <command> [args]");
         println("  check <file.bkr>                 Parse, resolve and typecheck");
         println("  compile <file.bkr> [-o out.c]    Emit C for the program");
+        println("  build <file.bkr> -o <exe>        Build an executable with the host C compiler");
         println("  run <file.bkr> [--native]        Compile, build and execute; prints Result: <exit code>");
         println("  native <file.bkr> -o <exe>       Build a Linux x86-64 executable directly (no C compiler)");
         println("  parse <file.bkr> [--ast-json]    Print the AST report");
@@ -1300,13 +1370,17 @@
             return 0;
         }
 
-        if arg1 == "run" {
+        if arg1 == "run" || arg1 == "build" {
+            let mut target = "";
             let mut input_path = "";
             let mut native = env_or("BKR_BACKEND", "c") == "native";
             let mut i: i64 = 2;
             while i < argc {
                 let arg = arg_at(i);
-                if arg == "--native" {
+                if arg == "-o" && i + 1 < argc && arg1 == "build" {
+                    i = i + 1;
+                    target = arg_at(i);
+                } else if arg == "--native" {
                     native = true;
                 } else if !starts_with(arg, "-") && len(input_path) == 0 {
                     input_path = arg_at(i);
@@ -1317,8 +1391,21 @@
                 println("Error: input file not found: " + input_path);
                 return 1;
             }
-            let stem = env_or("TMPDIR", "/tmp") + "/bkr-run-" + int_to_string(process_pid());
-            let exe_path = stem + ".out";
+            let mut temp = env_or("TMPDIR", "/tmp");
+            let mut suffix = ".out";
+            if is_windows_host() {
+                temp = env_or("TEMP", env_or("TMP", "."));
+                suffix = ".exe";
+            }
+            let stem = temp + "/bkr-run-" + int_to_string(process_pid());
+            let mut exe_path = stem + suffix;
+            if arg1 == "build" {
+                if len(target) == 0 || target == input_path {
+                    println("Error: build requires -o <executable> distinct from the source");
+                    return 1;
+                }
+                exe_path = target;
+            }
             let log_path = stem + ".log";
             if native {
                 if !build_native_executable(input_path, exe_path) {
@@ -1337,25 +1424,20 @@
                     println("Error: cannot write " + c_path);
                     return 1;
                 }
-                let cc = env_or("BKR_CC", env_or("CC", "cc"));
-                let cc_cmd = cc + " -std=c11 -w -I " + shell_quote(runtime_include_dir()) + " " + shell_quote(c_path) + " -o " + shell_quote(exe_path) + " -lm > " + shell_quote(log_path) + " 2>&1";
-                let cc_res = process_run_status(cc_cmd);
-                let mut cc_code: i64 = 1;
-                if result_is_ok(cc_res) {
-                    cc_code = result_unwrap(cc_res);
-                }
-                if cc_code != 0 {
-                    if file_exists(log_path) {
-                        print(read_file(log_path));
-                    }
+                let built = host_compile(stem, exe_path, runtime_include_dir());
+                file_remove(c_path);
+                if !built {
                     println("Error: C backend failed to build " + input_path);
-                    file_remove(c_path);
-                    file_remove(log_path);
                     return 1;
                 }
-                file_remove(c_path);
             }
-            let run_res = process_run_status(shell_quote(exe_path) + " > " + shell_quote(log_path) + " 2>&1");
+            if arg1 == "build" { return 0; }
+            let mut command = host_quote(exe_path) + " > " + host_quote(log_path) + " 2>&1";
+            if is_windows_host() {
+                if !windows_path_ok(exe_path) { return 1; }
+                command = "cmd /d /s /c \"" + command + "\"";
+            }
+            let run_res = process_run_status(command);
             if !result_is_ok(run_res) {
                 println("Error: failed to execute " + exe_path);
                 return 1;
@@ -1431,7 +1513,7 @@
             return 0;
         }
 
-        if arg1 == "self-host-compile" || arg1 == "compile" || arg1 == "build" {
+        if arg1 == "self-host-compile" || arg1 == "compile" {
             let mut input_path = "";
             let mut output_path = "";
             let mut i: i64 = 2;

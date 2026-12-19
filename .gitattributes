@@ -1,0 +1,7 @@
+# Bootstrap hashes are calculated over LF bytes on every platform.
+*.bkr text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.sh text eol=lf
+bootstrap/SHA256SUMS* text eol=lf
+bootstrap/bkrc-linux-x86_64 binary

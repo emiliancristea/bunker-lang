@@ -2,11 +2,11 @@
 */
 /* BUNKER_IMPORT_GRAPH_JSON: {"schema_version":"bunker.self_host.import_graph.v1","root_base_dir":"self-host","path_policy":"normalized_relative_forward_slash","base_directory_resolution":true,"recursive_expansion":true,"duplicate_suppression":true,"cycle_safe_expansion":true,"unique_import_count":23,"edge_count":23,"ok_edge_count":23,"missing_edge_count":0,"invalid_edge_count":0,"duplicate_edge_count":0,"duplicate_or_cycle_edge_count":0,"imports":["self-host/modules/constants.bkr","self-host/modules/kind_model.bkr","self-host/modules/ast.bkr","self-host/modules/lexer_result.bkr","self-host/modules/lexer.bkr","self-host/modules/parser_state.bkr","self-host/modules/parser.bkr","self-host/modules/cgen_state.bkr","self-host/modules/c_codegen.bkr","self-host/modules/json.bkr","self-host/modules/report_support.bkr","self-host/modules/ast_report.bkr","self-host/modules/symbol_table.bkr","self-host/modules/type_graph.bkr","self-host/modules/resolver.bkr","self-host/modules/typecheck.bkr","self-host/modules/comptime.bkr","self-host/modules/semantic.bkr","self-host/modules/shell.bkr","self-host/modules/view.bkr","self-host/modules/verify.bkr","self-host/modules/x86_codegen.bkr","self-host/modules/driver.bkr"],"edges":[{"from_base":"self-host","requested":"modules/constants.bkr","resolved":"self-host/modules/constants.bkr","status":"ok"},{"from_base":"self-host","requested":"modules/kind_model.bkr","resolved":"self-host/modules/kind_model.bkr","status":"ok"},{"from_base":"self-host","requested":"modules/ast.bkr","resolved":"self-host/modules/ast.bkr","status":"ok"},{"from_base":"self-host","requested":"modules/lexer_result.bkr","resolved":"self-host/modules/lexer_result.bkr","status":"ok"},{"from_base":"self-host","requested":"modules/lexer.bkr","resolved":"self-host/modules/lexer.bkr","status":"ok"},{"from_base":"self-host","requested":"modules/parser_state.bkr","resolved":"self-host/modules/parser_state.bkr","status":"ok"},{"from_base":"self-host","requested":"modules/parser.bkr","resolved":"self-host/modules/parser.bkr","status":"ok"},{"from_base":"self-host","requested":"modules/cgen_state.bkr","resolved":"self-host/modules/cgen_state.bkr","status":"ok"},{"from_base":"self-host","requested":"modules/c_codegen.bkr","resolved":"self-host/modules/c_codegen.bkr","status":"ok"},{"from_base":"self-host","requested":"modules/json.bkr","resolved":"self-host/modules/json.bkr","status":"ok"},{"from_base":"self-host","requested":"modules/report_support.bkr","resolved":"self-host/modules/report_support.bkr","status":"ok"},{"from_base":"self-host","requested":"modules/ast_report.bkr","resolved":"self-host/modules/ast_report.bkr","status":"ok"},{"from_base":"self-host","requested":"modules/symbol_table.bkr","resolved":"self-host/modules/symbol_table.bkr","status":"ok"},{"from_base":"self-host","requested":"modules/type_graph.bkr","resolved":"self-host/modules/type_graph.bkr","status":"ok"},{"from_base":"self-host","requested":"modules/resolver.bkr","resolved":"self-host/modules/resolver.bkr","status":"ok"},{"from_base":"self-host","requested":"modules/typecheck.bkr","resolved":"self-host/modules/typecheck.bkr","status":"ok"},{"from_base":"self-host","requested":"modules/comptime.bkr","resolved":"self-host/modules/comptime.bkr","status":"ok"},{"from_base":"self-host","requested":"modules/semantic.bkr","resolved":"self-host/modules/semantic.bkr","status":"ok"},{"from_base":"self-host","requested":"modules/shell.bkr","resolved":"self-host/modules/shell.bkr","status":"ok"},{"from_base":"self-host","requested":"modules/view.bkr","resolved":"self-host/modules/view.bkr","status":"ok"},{"from_base":"self-host","requested":"modules/verify.bkr","resolved":"self-host/modules/verify.bkr","status":"ok"},{"from_base":"self-host","requested":"modules/x86_codegen.bkr","resolved":"self-host/modules/x86_codegen.bkr","status":"ok"},{"from_base":"self-host","requested":"modules/driver.bkr","resolved":"self-host/modules/driver.bkr","status":"ok"}],"has_duplicate_or_cycle_import":false,"has_invalid_import":false,"invalid_import":"","has_missing_import":false,"missing_import":""}
 */
-/* BUNKER_AST_JSON: {"schema_version":"bunker.self_host.ast.v1","representation":"bootstrap_vec_i64","source_byte_spans":true,"complete_tree":false,"truncated":true,"root":{"kind":"kernel","name":"BunkerCompiler","entry":"main","source_start":178,"source_end":1037180,"span_known":true},"summary":{"source_bytes":1037181,"source_lines":23518,"item_count":1896,"function_count":1677,"struct_count":61,"enum_count":7,"const_count":151},"items":[],"tree":{"kind":"kernel"}}
+/* BUNKER_AST_JSON: {"schema_version":"bunker.self_host.ast.v1","representation":"bootstrap_vec_i64","source_byte_spans":true,"complete_tree":false,"truncated":true,"root":{"kind":"kernel","name":"BunkerCompiler","entry":"main","source_start":178,"source_end":1041016,"span_known":true},"summary":{"source_bytes":1041017,"source_lines":23600,"item_count":1901,"function_count":1682,"struct_count":61,"enum_count":7,"const_count":151},"items":[],"tree":{"kind":"kernel"}}
 */
-/* BUNKER_TYPE_GRAPH_JSON: {"schema_version":"bunker.self_host.type_graph.v1","representation":"bootstrap_codegen_inference","complete":false,"declared_types":false,"local_inference":false,"truncated":true,"known_limits":"Derived from declarations plus bootstrap C codegen inference; no real Bunker typechecker, generic graph, trait constraints, exhaustiveness graph, or cross-module type graph yet. Detail arrays are omitted when interned names exceed AST_REPORT_FULL_WALK_NAME_LIMIT.","summary":{"function_count":1677,"struct_count":61,"const_count":151},"structs":[],"constants":[],"functions":[]}
+/* BUNKER_TYPE_GRAPH_JSON: {"schema_version":"bunker.self_host.type_graph.v1","representation":"bootstrap_codegen_inference","complete":false,"declared_types":false,"local_inference":false,"truncated":true,"known_limits":"Derived from declarations plus bootstrap C codegen inference; no real Bunker typechecker, generic graph, trait constraints, exhaustiveness graph, or cross-module type graph yet. Detail arrays are omitted when interned names exceed AST_REPORT_FULL_WALK_NAME_LIMIT.","summary":{"function_count":1682,"struct_count":61,"const_count":151},"structs":[],"constants":[],"functions":[]}
 */
-/* BUNKER_SYMBOL_TABLE_JSON: {"schema_version":"bunker.self_host.symbol_table.v1","representation":"bootstrap_ast_walk","complete":false,"declarations":false,"references":false,"truncated":true,"scope_model":"bootstrap kernel/function/struct scopes paired with BUNKER_RESOLVER_JSON validation","known_limits":"Derived from AST names and paired with BUNKER_RESOLVER_JSON for bootstrap duplicate/unresolved diagnostics; imports, visibility, overloads, and related definition-use spans are not complete yet. Full declaration/reference tables are omitted when interned names exceed AST_REPORT_FULL_WALK_NAME_LIMIT so stage1 compile of bkrc stays inside runner memory.","resolver_report":"BUNKER_RESOLVER_JSON","summary":{"interned_name_count":3203,"function_count":1677,"struct_count":61,"const_count":151},"declaration_table":[],"reference_table":[]}
+/* BUNKER_SYMBOL_TABLE_JSON: {"schema_version":"bunker.self_host.symbol_table.v1","representation":"bootstrap_ast_walk","complete":false,"declarations":false,"references":false,"truncated":true,"scope_model":"bootstrap kernel/function/struct scopes paired with BUNKER_RESOLVER_JSON validation","known_limits":"Derived from AST names and paired with BUNKER_RESOLVER_JSON for bootstrap duplicate/unresolved diagnostics; imports, visibility, overloads, and related definition-use spans are not complete yet. Full declaration/reference tables are omitted when interned names exceed AST_REPORT_FULL_WALK_NAME_LIMIT so stage1 compile of bkrc stays inside runner memory.","resolver_report":"BUNKER_RESOLVER_JSON","summary":{"interned_name_count":3218,"function_count":1682,"struct_count":61,"const_count":151},"declaration_table":[],"reference_table":[]}
 */
 /* BUNKER_RESOLVER_JSON: {"schema_version":"bunker.self_host.resolver.v1","representation":"bootstrap_name_resolver","complete":true,"truncated":true,"duplicate_detection":true,"unresolved_detection":true,"visibility_checking":true,"import_graph_awareness":true,"cross_file_definitions":true,"related_declarations":true,"structured_repair_metadata":true,"diagnostic_phase_field":true,"diagnostic_rule_ids":true,"diagnostic_severity":true,"diagnostic_severity_counts":true,"suggested_edit_envelope":true,"has_diagnostics":false,"diagnostic_count":0,"error_count":0,"warning_count":0,"scope_model":"kernel globals plus function/block/pattern binding scopes using interned names with visibility boundaries","known_limits":"Resolver validates duplicate declarations, unresolved identifiers, calls, struct types, struct literals, and struct literal fields with related declaration span objects; import visibility boundaries and cross-file definition origins verified.","diagnostics":[]}
 */
@@ -2292,13 +2292,18 @@ bkr_str _v3131(bkr_str _v1236, bkr_str _v3132);
 bkr_bool _v3145(bkr_str _v3146);
 bkr_str _v3149(bkr_str _v1915, bkr_str _v3150);
 bkr_str _v3153(bkr_str _v1333);
-bkr_str _v3156(void);
-bkr_bool _v3161(bkr_str _v3146);
-bkr_bool _v3164(bkr_str _v2991);
-bkr_str _v3165(void);
-bkr_bool _v3166(bkr_str _v3167, bkr_str _v3168);
-bkr_bool _v3173(void);
-bkr_i32 _v3174(void);
+bkr_bool _v3156(void);
+bkr_str _v3157(bkr_str _v2991);
+bkr_bool _v3158(bkr_str _v2991);
+bkr_str _v3159(bkr_str _v2832, bkr_str _v3160, bkr_str _v3161, bkr_str _v3019);
+bkr_bool _v3164(bkr_str _v3161, bkr_str _v3019, bkr_str _v3160);
+bkr_str _v3176(void);
+bkr_bool _v3181(bkr_str _v3146);
+bkr_bool _v3183(bkr_str _v2991);
+bkr_str _v3184(void);
+bkr_bool _v3185(bkr_str _v3186, bkr_str _v3187);
+bkr_bool _v3192(void);
+bkr_i32 _v3193(void);
 
 bkr_str _v318(bkr_i64 _v319) {
     if ((_v319 == 1)) {
@@ -24455,32 +24460,101 @@ bkr_str _v3153(bkr_str _v1333) {
     return bkr_str_concat(bkr_str_concat(_v3154, bkr_str_replace((bkr_str)(intptr_t)(_v1333), (bkr_str)(intptr_t)(_v3154), (bkr_str)(intptr_t)(bkr_str_concat(bkr_str_concat(bkr_str_concat(_v3154, from_char_code(92)), _v3154), _v3154)))), _v3154);
 }
 
-bkr_str _v3156(void) {
-    bkr_str _v3157 = _v3149("BKR_RUNTIME_DIR", "");
-    if ((bkr_len((bkr_str)(intptr_t)(_v3157)) > 0)) {
-        return _v3157;
+bkr_bool _v3156(void) {
+    return bkr_str_eq(_v3149("OS", ""), "Windows_NT");
+}
+
+bkr_str _v3157(bkr_str _v2991) {
+    if (_v3156()) {
+        return bkr_str_concat(bkr_str_concat("\"", bkr_str_replace((bkr_str)(intptr_t)(_v2991), (bkr_str)(intptr_t)("/"), (bkr_str)(intptr_t)("\\"))), "\"");
     }
-    bkr_str _v3158 = bkr_path_dir((bkr_str)(intptr_t)(bkr_arg_at(0)));
-    if ((bkr_len((bkr_str)(intptr_t)(_v3158)) == 0)) {
-        _v3158 = ".";
+    return _v3153(_v2991);
+}
+
+bkr_bool _v3158(bkr_str _v2991) {
+    return (((((!contains(_v2991, "\"")) && (!contains(_v2991, "%"))) && (!contains(_v2991, "!"))) && (!contains(_v2991, from_char_code(13)))) && (!contains(_v2991, from_char_code(10))));
+}
+
+bkr_str _v3159(bkr_str _v2832, bkr_str _v3160, bkr_str _v3161, bkr_str _v3019) {
+    bkr_str _v3162 = bkr_str_to_lower((bkr_str)(intptr_t)(_v2832));
+    bkr_str _v1236 = _v3157(bkr_str_concat(_v3161, ".c"));
+    if ((((bkr_str_eq(_v3162, "cl") || bkr_str_eq(_v3162, "cl.exe")) || ends_with(_v3162, "\\cl.exe")) || ends_with(_v3162, "/cl.exe"))) {
+        return bkr_str_concat(bkr_str_concat(bkr_str_concat(bkr_str_concat(bkr_str_concat(bkr_str_concat(bkr_str_concat(bkr_str_concat(_v3157(_v2832), " /nologo /std:c11 /I "), _v3157(_v3160)), " "), _v1236), " /Fo:"), _v3157(bkr_str_concat(_v3161, ".obj"))), " /Fe:"), _v3157(_v3019));
     }
-    if (file_exists(bkr_str_concat(_v3158, "/bootstrap/runtime.h"))) {
-        return bkr_str_concat(_v3158, "/bootstrap");
+    return bkr_str_concat(bkr_str_concat(bkr_str_concat(bkr_str_concat(bkr_str_concat(bkr_str_concat(_v3157(_v2832), " -std=c11 -I "), _v3157(_v3160)), " "), _v1236), " -o "), _v3157(_v3019));
+}
+
+bkr_bool _v3164(bkr_str _v3161, bkr_str _v3019, bkr_str _v3160) {
+    bkr_str bkr_log = bkr_str_concat(_v3161, ".log");
+    bkr_str _v2832 = _v3149("BKR_CC", _v3149("CC", ""));
+    bkr_str _v3166 = "";
+    if (_v3156()) {
+        if (((((!_v3158(_v2832)) || (!_v3158(_v3161))) || (!_v3158(_v3019))) || (!_v3158(_v3160)))) {
+            bkr_println("Error: unsupported Windows compiler or output path");
+            return BKR_FALSE;
+        }
+        bkr_str _v3168 = "";
+        if ((bkr_len((bkr_str)(intptr_t)(_v2832)) == 0)) {
+            _v2832 = "cl.exe";
+        }
+        bkr_str _v3169 = bkr_str_concat(_v3149("ProgramFiles(x86)", ""), "/Microsoft Visual Studio/Installer/vswhere.exe");
+        if (((file_exists(_v3169) && _v3158(_v3169)) && (!bkr_env_has((bkr_str)(intptr_t)("VCToolsInstallDir"))))) {
+            bkr_i64 _v2302 = process_run(bkr_str_concat(_v3157(_v3169), " -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath"));
+            if (bkr_result_is_ok(_v2302)) {
+                bkr_str _v3172 = trim(((bkr_str)(bkr_result_unwrap(_v2302))));
+                if (((bkr_len((bkr_str)(intptr_t)(_v3172)) > 0) && _v3158(_v3172))) {
+                    _v3168 = bkr_str_concat(bkr_str_concat("call ", _v3157(bkr_str_concat(_v3172, "/VC/Auxiliary/Build/vcvars64.bat"))), " >nul 2>&1 && ");
+                }
+            }
+        }
+        _v3166 = bkr_str_concat(bkr_str_concat(bkr_str_concat(bkr_str_concat(bkr_str_concat("cmd /d /s /c \"", _v3168), _v3159(_v2832, _v3160, _v3161, _v3019)), " > "), _v3157(bkr_log)), " 2>&1\"");
+    } else {
+        if ((bkr_len((bkr_str)(intptr_t)(_v2832)) == 0)) {
+            _v2832 = "cc";
+        }
+        _v3166 = bkr_str_concat(bkr_str_concat(bkr_str_concat(bkr_str_concat(bkr_str_concat(bkr_str_concat(bkr_str_concat(bkr_str_concat(bkr_str_concat(_v3153(_v2832), " -std=c11 -w -I "), _v3153(_v3160)), " "), _v3153(bkr_str_concat(_v3161, ".c"))), " -o "), _v3153(_v3019)), " -lm > "), _v3153(bkr_log)), " 2>&1");
     }
-    if (file_exists(bkr_str_concat(_v3158, "/runtime.h"))) {
-        return _v3158;
+    bkr_i64 _v2504 = process_run_status(_v3166);
+    if (_v3156()) {
+        file_remove(bkr_str_concat(_v3161, ".obj"));
+    }
+    if (((bkr_result_is_ok(_v2504) && (bkr_result_unwrap(_v2504) == 0)) && file_exists(_v3019))) {
+        file_remove(bkr_log);
+        return BKR_TRUE;
+    }
+    if (file_exists(bkr_log)) {
+        bkr_print(read_file(bkr_log));
+        file_remove(bkr_log);
+    }
+    return BKR_FALSE;
+}
+
+bkr_str _v3176(void) {
+    bkr_str _v3177 = _v3149("BKR_RUNTIME_DIR", "");
+    if ((bkr_len((bkr_str)(intptr_t)(_v3177)) > 0)) {
+        return _v3177;
+    }
+    bkr_str _v3178 = bkr_path_dir((bkr_str)(intptr_t)(bkr_arg_at(0)));
+    if ((bkr_len((bkr_str)(intptr_t)(_v3178)) == 0)) {
+        _v3178 = ".";
+    }
+    if (file_exists(bkr_str_concat(_v3178, "/bootstrap/runtime.h"))) {
+        return bkr_str_concat(_v3178, "/bootstrap");
+    }
+    if (file_exists(bkr_str_concat(_v3178, "/runtime.h"))) {
+        return _v3178;
     }
     return "bootstrap";
 }
 
-bkr_bool _v3161(bkr_str _v3146) {
+bkr_bool _v3181(bkr_str _v3146) {
     bkr_str _v3147 = from_char_code(34);
-    bkr_str _v3162 = bkr_str_concat(bkr_str_concat(bkr_str_concat(_v3147, "has_diagnostics"), _v3147), ":true");
+    bkr_str _v3182 = bkr_str_concat(bkr_str_concat(bkr_str_concat(_v3147, "has_diagnostics"), _v3147), ":true");
     bkr_i64 _v1606 = bkr_str_split((bkr_str)(intptr_t)(_v3146), (bkr_str)(intptr_t)(from_char_code(10)));
     bkr_i64 _v1196 = 0;
     while ((_v1196 < vec_len(_v1606))) {
         bkr_str _v1653 = (bkr_str)(intptr_t)(vec_get(_v1606, _v1196));
-        if (((contains(_v1653, _v3162) || starts_with(_v1653, "/* BUNKER_DIAGNOSTIC_JSON:")) || starts_with(_v1653, "BUNKER_DIAGNOSTIC_JSON:"))) {
+        if (((contains(_v1653, _v3182) || starts_with(_v1653, "/* BUNKER_DIAGNOSTIC_JSON:")) || starts_with(_v1653, "BUNKER_DIAGNOSTIC_JSON:"))) {
             bkr_println(_v1653);
         }
         _v1196 = (_v1196 + 1);
@@ -24488,7 +24562,7 @@ bkr_bool _v3161(bkr_str _v3146) {
     return BKR_TRUE;
 }
 
-bkr_bool _v3164(bkr_str _v2991) {
+bkr_bool _v3183(bkr_str _v2991) {
     if ((!file_exists(_v2991))) {
         return BKR_FALSE;
     }
@@ -24497,39 +24571,39 @@ bkr_bool _v3164(bkr_str _v2991) {
     return (!_v3145(_v3146));
 }
 
-bkr_str _v3165(void) {
-    bkr_str _v3157 = _v3149("BKR_NATIVE_RUNTIME", "");
-    if ((bkr_len((bkr_str)(intptr_t)(_v3157)) > 0)) {
-        return _v3157;
+bkr_str _v3184(void) {
+    bkr_str _v3177 = _v3149("BKR_NATIVE_RUNTIME", "");
+    if ((bkr_len((bkr_str)(intptr_t)(_v3177)) > 0)) {
+        return _v3177;
     }
-    bkr_str _v3158 = bkr_path_dir((bkr_str)(intptr_t)(bkr_arg_at(0)));
-    if ((bkr_len((bkr_str)(intptr_t)(_v3158)) == 0)) {
-        _v3158 = ".";
+    bkr_str _v3178 = bkr_path_dir((bkr_str)(intptr_t)(bkr_arg_at(0)));
+    if ((bkr_len((bkr_str)(intptr_t)(_v3178)) == 0)) {
+        _v3178 = ".";
     }
-    if (file_exists(bkr_str_concat(_v3158, "/self-host/native_runtime.bkr"))) {
-        return bkr_str_concat(_v3158, "/self-host/native_runtime.bkr");
+    if (file_exists(bkr_str_concat(_v3178, "/self-host/native_runtime.bkr"))) {
+        return bkr_str_concat(_v3178, "/self-host/native_runtime.bkr");
     }
-    if (file_exists(bkr_str_concat(_v3158, "/native_runtime.bkr"))) {
-        return bkr_str_concat(_v3158, "/native_runtime.bkr");
+    if (file_exists(bkr_str_concat(_v3178, "/native_runtime.bkr"))) {
+        return bkr_str_concat(_v3178, "/native_runtime.bkr");
     }
-    if (file_exists(bkr_str_concat(_v3158, "/../self-host/native_runtime.bkr"))) {
-        return bkr_str_concat(_v3158, "/../self-host/native_runtime.bkr");
+    if (file_exists(bkr_str_concat(_v3178, "/../self-host/native_runtime.bkr"))) {
+        return bkr_str_concat(_v3178, "/../self-host/native_runtime.bkr");
     }
     return "self-host/native_runtime.bkr";
 }
 
-bkr_bool _v3166(bkr_str _v3167, bkr_str _v3168) {
-    bkr_str _v1236 = read_file(_v3167);
-    bkr_str _v3013 = _v3014(_v3167);
+bkr_bool _v3185(bkr_str _v3186, bkr_str _v3187) {
+    bkr_str _v1236 = read_file(_v3186);
+    bkr_str _v3013 = _v3014(_v3186);
     bkr_str _v3146 = _v3131(_v1236, _v3013);
     if (_v3145(_v3146)) {
-        _v3161(_v3146);
-        bkr_println(bkr_str_concat("Error: diagnostics found in ", _v3167));
+        _v3181(_v3146);
+        bkr_println(bkr_str_concat("Error: diagnostics found in ", _v3186));
         return BKR_FALSE;
     }
-    bkr_str _v3169 = _v3165();
-    if ((!file_exists(_v3169))) {
-        bkr_println(bkr_str_concat(bkr_str_concat("Error: native runtime not found: ", _v3169), " (set BKR_NATIVE_RUNTIME)"));
+    bkr_str _v3188 = _v3184();
+    if ((!file_exists(_v3188))) {
+        bkr_println(bkr_str_concat(bkr_str_concat("Error: native runtime not found: ", _v3188), " (set BKR_NATIVE_RUNTIME)"));
         return BKR_FALSE;
     }
     bkr_str _v3136 = _v3027(_v1236, _v3013);
@@ -24538,15 +24612,15 @@ bkr_bool _v3166(bkr_str _v3167, bkr_str _v3168) {
         _v1580 = (_v1580 - 1);
     }
     if ((_v1580 < 0)) {
-        bkr_println(bkr_str_concat("Error: no kernel body found in ", _v3167));
+        bkr_println(bkr_str_concat("Error: no kernel body found in ", _v3186));
         return BKR_FALSE;
     }
-    bkr_str _v3170 = bkr_str_concat(bkr_str_concat(bkr_str_concat(bkr_str_concat(substring(_v3136, 0, _v1580), read_file(_v3169)), from_char_code(10)), "}"), from_char_code(10));
-    _v1214 _v1279 = _v1256(_v3170);
+    bkr_str _v3189 = bkr_str_concat(bkr_str_concat(bkr_str_concat(bkr_str_concat(substring(_v3136, 0, _v1580), read_file(_v3188)), from_char_code(10)), "}"), from_char_code(10));
+    _v1214 _v1279 = _v1256(_v3189);
     _v1277 _v1289 = _v1281(_v1279);
     bkr_i64 _v3137 = _v1568(_v1289);
     if (_v1339(_v1289)) {
-        bkr_println(_v3096(_v3170, _v1289));
+        bkr_println(_v3096(_v3189, _v1289));
         bkr_println("Error: native runtime failed to parse");
         return BKR_FALSE;
     }
@@ -24559,30 +24633,31 @@ bkr_bool _v3166(bkr_str _v3167, bkr_str _v3168) {
         }
         return BKR_FALSE;
     }
-    bkr_str _v3171 = _v3149("BKR_NATIVE_MAP", "");
-    if ((bkr_len((bkr_str)(intptr_t)(_v3171)) > 0)) {
+    bkr_str _v3190 = _v3149("BKR_NATIVE_MAP", "");
+    if ((bkr_len((bkr_str)(intptr_t)(_v3190)) > 0)) {
         bkr_i64 _v1609 = hashmap_keys(_v2554._v2772);
         bkr_i64 _v1606 = vec_new();
-        bkr_i64 _v3172 = 0;
-        while ((_v3172 < vec_len(_v1609))) {
-            bkr_str _v2125 = (bkr_str)(intptr_t)(vec_get(_v1609, _v3172));
+        bkr_i64 _v3191 = 0;
+        while ((_v3191 < vec_len(_v1609))) {
+            bkr_str _v2125 = (bkr_str)(intptr_t)(vec_get(_v1609, _v3191));
             bkr_i64 _v1317 = hashmap_get(_v2554._v2772, ((bkr_i64)(intptr_t)_v2125));
             vec_push(_v1606, ((bkr_i64)(intptr_t)bkr_str_concat(bkr_str_concat(int_to_string((_v2796 + _v1317)), " "), _v2125)));
-            _v3172 = (_v3172 + 1);
+            _v3191 = (_v3191 + 1);
         }
-        write_file(_v3171, join_lines(_v1606));
+        write_file(_v3190, join_lines(_v1606));
     }
-    if ((!_v2990(_v3168, _v2988(_v2554._v1271)))) {
-        bkr_println(bkr_str_concat("Error: cannot write ", _v3168));
+    if ((!_v2990(_v3187, _v2988(_v2554._v1271)))) {
+        bkr_println(bkr_str_concat("Error: cannot write ", _v3187));
         return BKR_FALSE;
     }
     return BKR_TRUE;
 }
 
-bkr_bool _v3173(void) {
+bkr_bool _v3192(void) {
     bkr_println("Usage: bkrc <command> [args]");
     bkr_println("  check <file.bkr>                 Parse, resolve and typecheck");
     bkr_println("  compile <file.bkr> [-o out.c]    Emit C for the program");
+    bkr_println("  build <file.bkr> -o <exe>        Build an executable with the host C compiler");
     bkr_println("  run <file.bkr> [--native]        Compile, build and execute; prints Result: <exit code>");
     bkr_println("  native <file.bkr> -o <exe>       Build a Linux x86-64 executable directly (no C compiler)");
     bkr_println("  parse <file.bkr> [--ast-json]    Print the AST report");
@@ -24591,82 +24666,82 @@ bkr_bool _v3173(void) {
     return BKR_TRUE;
 }
 
-bkr_i32 _v3174(void) {
+bkr_i32 _v3193(void) {
     bkr_i64 _v2526 = bkr_args_count();
     if ((_v2526 <= 1)) {
-        _v3173();
+        _v3192();
         return 1;
     }
-    bkr_str _v3176 = bkr_arg_at(1);
-    if ((bkr_str_eq(_v3176, "capability") || bkr_str_eq(_v3176, "--capability"))) {
+    bkr_str _v3195 = bkr_arg_at(1);
+    if ((bkr_str_eq(_v3195, "capability") || bkr_str_eq(_v3195, "--capability"))) {
         bkr_println(_v3077());
         return 0;
     }
-    if (bkr_str_eq(_v3176, "self-host-check")) {
-        bkr_str _v3177 = "self-host";
+    if (bkr_str_eq(_v3195, "self-host-check")) {
+        bkr_str _v3196 = "self-host";
         bkr_i64 _v1196 = 2;
         while ((_v1196 < _v2526)) {
             bkr_str _v1085 = bkr_arg_at(_v1196);
             if (((!starts_with(_v1085, "-")) && (bkr_len((bkr_str)(intptr_t)(_v1085)) > 0))) {
-                _v3177 = _v1085;
+                _v3196 = _v1085;
             }
             _v1196 = (_v1196 + 1);
         }
-        if ((ends_with(_v3177, "/") || ends_with(_v3177, "\\"))) {
-            _v3177 = substring(_v3177, 0, (bkr_len((bkr_str)(intptr_t)(_v3177)) - 1));
+        if ((ends_with(_v3196, "/") || ends_with(_v3196, "\\"))) {
+            _v3196 = substring(_v3196, 0, (bkr_len((bkr_str)(intptr_t)(_v3196)) - 1));
         }
-        bkr_println(bkr_str_concat("Checking self-host sources in ", _v3177));
+        bkr_println(bkr_str_concat("Checking self-host sources in ", _v3196));
         bkr_i64 _v425 = bkr_str_split((bkr_str)(intptr_t)("bkrc.bkr,bkrc_simple.bkr,c_codegen.bkr,codegen.bkr,compiler.bkr,lexer.bkr,parser.bkr,typeck.bkr"), (bkr_str)(intptr_t)(","));
-        bkr_i64 _v3178 = 0;
+        bkr_i64 _v3197 = 0;
         bkr_i64 _v1706 = 0;
         while ((_v1706 < vec_len(_v425))) {
-            bkr_str _v3179 = bkr_str_concat(bkr_str_concat(_v3177, "/"), vec_get(_v425, _v1706));
-            if (_v3164(_v3179)) {
-                bkr_println(bkr_str_concat("  PASS ", _v3179));
-                _v3178 = (_v3178 + 1);
+            bkr_str _v3198 = bkr_str_concat(bkr_str_concat(_v3196, "/"), vec_get(_v425, _v1706));
+            if (_v3183(_v3198)) {
+                bkr_println(bkr_str_concat("  PASS ", _v3198));
+                _v3197 = (_v3197 + 1);
             } else {
-                bkr_println(bkr_str_concat("  FAIL ", _v3179));
+                bkr_println(bkr_str_concat("  FAIL ", _v3198));
             }
             _v1706 = (_v1706 + 1);
         }
         bkr_println("");
-        bkr_println(bkr_str_concat(bkr_str_concat(bkr_str_concat(bkr_str_concat("Self-host readiness: ", int_to_string(_v3178)), "/"), int_to_string(vec_len(_v425))), " file(s) passing"));
-        if ((_v3178 != vec_len(_v425))) {
+        bkr_println(bkr_str_concat(bkr_str_concat(bkr_str_concat(bkr_str_concat("Self-host readiness: ", int_to_string(_v3197)), "/"), int_to_string(vec_len(_v425))), " file(s) passing"));
+        if ((_v3197 != vec_len(_v425))) {
             return 1;
         }
         return 0;
     }
-    if (bkr_str_eq(_v3176, "check")) {
-        bkr_str _v3167 = "";
-        bkr_bool _v3180 = BKR_FALSE;
-        bkr_bool _v3181 = BKR_FALSE;
-        bkr_bool _v3182 = BKR_FALSE;
-        bkr_bool _v3183 = BKR_FALSE;
-        bkr_bool _v3184 = BKR_FALSE;
-        bkr_bool _v3185 = BKR_FALSE;
+    if (bkr_str_eq(_v3195, "check")) {
+        bkr_str _v3186 = "";
+        bkr_bool _v3199 = BKR_FALSE;
+        bkr_bool _v3200 = BKR_FALSE;
+        bkr_bool _v3201 = BKR_FALSE;
+        bkr_bool _v3202 = BKR_FALSE;
+        bkr_bool _v3203 = BKR_FALSE;
+        bkr_bool _v3204 = BKR_FALSE;
         bkr_i64 _v1196 = 2;
         while ((_v1196 < _v2526)) {
             bkr_str _v1085 = bkr_arg_at(_v1196);
             if (bkr_str_eq(_v1085, "--capability-json")) {
-                _v3180 = BKR_TRUE;
+                _v3199 = BKR_TRUE;
             } else {
                 if (bkr_str_eq(_v1085, "--ast-json")) {
-                    _v3181 = BKR_TRUE;
+                    _v3200 = BKR_TRUE;
                 } else {
                     if (bkr_str_eq(_v1085, "--type-graph")) {
-                        _v3182 = BKR_TRUE;
+                        _v3201 = BKR_TRUE;
                     } else {
                         if (bkr_str_eq(_v1085, "--symbol-table")) {
-                            _v3183 = BKR_TRUE;
+                            _v3202 = BKR_TRUE;
                         } else {
                             if (bkr_str_eq(_v1085, "--typecheck-json")) {
-                                _v3184 = BKR_TRUE;
+                                _v3203 = BKR_TRUE;
                             } else {
                                 if (bkr_str_eq(_v1085, "--resolver-json")) {
-                                    _v3185 = BKR_TRUE;
+                                    _v3204 = BKR_TRUE;
                                 } else {
-                                    if (((!starts_with(_v1085, "-")) && (bkr_len((bkr_str)(intptr_t)(_v3167)) == 0))) {
-                                        _v3167 = bkr_arg_at(_v1196);
+                                    if (((!starts_with(_v1085, "-")) && (bkr_len((bkr_str)(intptr_t)(_v3186)) == 0))) {
+                                        _v3186 = bkr_arg_at(_v1196);
                                     }
                                 }
                             }
@@ -24676,148 +24751,166 @@ bkr_i32 _v3174(void) {
             }
             _v1196 = (_v1196 + 1);
         }
-        if (file_exists(bkr_str_concat(_v3167, "/bkrc.bkr"))) {
-            _v3167 = bkr_str_concat(_v3167, "/bkrc.bkr");
+        if (file_exists(bkr_str_concat(_v3186, "/bkrc.bkr"))) {
+            _v3186 = bkr_str_concat(_v3186, "/bkrc.bkr");
         }
-        if (((bkr_len((bkr_str)(intptr_t)(_v3167)) == 0) || (!file_exists(_v3167)))) {
-            bkr_println(bkr_str_concat("Error: input file not found: ", _v3167));
+        if (((bkr_len((bkr_str)(intptr_t)(_v3186)) == 0) || (!file_exists(_v3186)))) {
+            bkr_println(bkr_str_concat("Error: input file not found: ", _v3186));
             return 1;
         }
-        bkr_str _v1236 = read_file(_v3167);
-        bkr_str _v3146 = _v3131(_v1236, _v3014(_v3167));
-        if ((((((_v3180 || _v3181) || _v3182) || _v3183) || _v3184) || _v3185)) {
+        bkr_str _v1236 = read_file(_v3186);
+        bkr_str _v3146 = _v3131(_v1236, _v3014(_v3186));
+        if ((((((_v3199 || _v3200) || _v3201) || _v3202) || _v3203) || _v3204)) {
             bkr_println(_v3146);
             return 0;
         }
         if (_v3145(_v3146)) {
-            _v3161(_v3146);
-            bkr_println(bkr_str_concat("Error: diagnostics found in ", _v3167));
+            _v3181(_v3146);
+            bkr_println(bkr_str_concat("Error: diagnostics found in ", _v3186));
             return 1;
         }
-        bkr_println(bkr_str_concat("Checking ", _v3167));
+        bkr_println(bkr_str_concat("Checking ", _v3186));
         bkr_println("Success: No errors found.");
         return 0;
     }
-    if (bkr_str_eq(_v3176, "run")) {
-        bkr_str _v3167 = "";
-        bkr_bool _v3186 = bkr_str_eq(_v3149("BKR_BACKEND", "c"), "native");
+    if ((bkr_str_eq(_v3195, "run") || bkr_str_eq(_v3195, "build"))) {
+        bkr_str _v386 = "";
+        bkr_str _v3186 = "";
+        bkr_bool _v3205 = bkr_str_eq(_v3149("BKR_BACKEND", "c"), "native");
         bkr_i64 _v1196 = 2;
         while ((_v1196 < _v2526)) {
             bkr_str _v1085 = bkr_arg_at(_v1196);
-            if (bkr_str_eq(_v1085, "--native")) {
-                _v3186 = BKR_TRUE;
+            if (((bkr_str_eq(_v1085, "-o") && ((_v1196 + 1) < _v2526)) && bkr_str_eq(_v3195, "build"))) {
+                _v1196 = (_v1196 + 1);
+                _v386 = bkr_arg_at(_v1196);
             } else {
-                if (((!starts_with(_v1085, "-")) && (bkr_len((bkr_str)(intptr_t)(_v3167)) == 0))) {
-                    _v3167 = bkr_arg_at(_v1196);
+                if (bkr_str_eq(_v1085, "--native")) {
+                    _v3205 = BKR_TRUE;
+                } else {
+                    if (((!starts_with(_v1085, "-")) && (bkr_len((bkr_str)(intptr_t)(_v3186)) == 0))) {
+                        _v3186 = bkr_arg_at(_v1196);
+                    }
                 }
             }
             _v1196 = (_v1196 + 1);
         }
-        if (((bkr_len((bkr_str)(intptr_t)(_v3167)) == 0) || (!file_exists(_v3167)))) {
-            bkr_println(bkr_str_concat("Error: input file not found: ", _v3167));
+        if (((bkr_len((bkr_str)(intptr_t)(_v3186)) == 0) || (!file_exists(_v3186)))) {
+            bkr_println(bkr_str_concat("Error: input file not found: ", _v3186));
             return 1;
         }
-        bkr_str _v3187 = bkr_str_concat(bkr_str_concat(_v3149("TMPDIR", "/tmp"), "/bkr-run-"), int_to_string(process_pid()));
-        bkr_str _v3189 = bkr_str_concat(_v3187, ".out");
-        bkr_str _v3190 = bkr_str_concat(_v3187, ".log");
-        if (_v3186) {
-            if ((!_v3166(_v3167, _v3189))) {
+        bkr_str _v3206 = _v3149("TMPDIR", "/tmp");
+        bkr_str _v3207 = ".out";
+        if (_v3156()) {
+            _v3206 = _v3149("TEMP", _v3149("TMP", "."));
+            _v3207 = ".exe";
+        }
+        bkr_str _v3161 = bkr_str_concat(bkr_str_concat(_v3206, "/bkr-run-"), int_to_string(process_pid()));
+        bkr_str _v3209 = bkr_str_concat(_v3161, _v3207);
+        if (bkr_str_eq(_v3195, "build")) {
+            if (((bkr_len((bkr_str)(intptr_t)(_v386)) == 0) || bkr_str_eq(_v386, _v3186))) {
+                bkr_println("Error: build requires -o <executable> distinct from the source");
+                return 1;
+            }
+            _v3209 = _v386;
+        }
+        bkr_str _v3210 = bkr_str_concat(_v3161, ".log");
+        if (_v3205) {
+            if ((!_v3185(_v3186, _v3209))) {
                 return 1;
             }
         } else {
-            bkr_str _v1236 = read_file(_v3167);
-            bkr_str _v3146 = _v3131(_v1236, _v3014(_v3167));
+            bkr_str _v1236 = read_file(_v3186);
+            bkr_str _v3146 = _v3131(_v1236, _v3014(_v3186));
             if (_v3145(_v3146)) {
-                _v3161(_v3146);
-                bkr_println(bkr_str_concat("Error: diagnostics found in ", _v3167));
+                _v3181(_v3146);
+                bkr_println(bkr_str_concat("Error: diagnostics found in ", _v3186));
                 return 1;
             }
-            bkr_str _v3191 = bkr_str_concat(_v3187, ".c");
-            if ((!write_file(_v3191, _v3146))) {
-                bkr_println(bkr_str_concat("Error: cannot write ", _v3191));
+            bkr_str _v3211 = bkr_str_concat(_v3161, ".c");
+            if ((!write_file(_v3211, _v3146))) {
+                bkr_println(bkr_str_concat("Error: cannot write ", _v3211));
                 return 1;
             }
-            bkr_str _v2832 = _v3149("BKR_CC", _v3149("CC", "cc"));
-            bkr_str _v3192 = bkr_str_concat(bkr_str_concat(bkr_str_concat(bkr_str_concat(bkr_str_concat(bkr_str_concat(bkr_str_concat(bkr_str_concat(bkr_str_concat(_v2832, " -std=c11 -w -I "), _v3153(_v3156())), " "), _v3153(_v3191)), " -o "), _v3153(_v3189)), " -lm > "), _v3153(_v3190)), " 2>&1");
-            bkr_i64 _v3193 = process_run_status(_v3192);
-            bkr_i64 _v3195 = 1;
-            if (bkr_result_is_ok(_v3193)) {
-                _v3195 = bkr_result_unwrap(_v3193);
-            }
-            if ((_v3195 != 0)) {
-                if (file_exists(_v3190)) {
-                    bkr_print(read_file(_v3190));
-                }
-                bkr_println(bkr_str_concat("Error: C backend failed to build ", _v3167));
-                file_remove(_v3191);
-                file_remove(_v3190);
+            bkr_bool _v3212 = _v3164(_v3161, _v3209, _v3176());
+            file_remove(_v3211);
+            if ((!_v3212)) {
+                bkr_println(bkr_str_concat("Error: C backend failed to build ", _v3186));
                 return 1;
             }
-            file_remove(_v3191);
         }
-        bkr_i64 _v3198 = process_run_status(bkr_str_concat(bkr_str_concat(bkr_str_concat(_v3153(_v3189), " > "), _v3153(_v3190)), " 2>&1"));
-        if ((!bkr_result_is_ok(_v3198))) {
-            bkr_println(bkr_str_concat("Error: failed to execute ", _v3189));
+        if (bkr_str_eq(_v3195, "build")) {
+            return 0;
+        }
+        bkr_str _v3166 = bkr_str_concat(bkr_str_concat(bkr_str_concat(_v3157(_v3209), " > "), _v3157(_v3210)), " 2>&1");
+        if (_v3156()) {
+            if ((!_v3158(_v3209))) {
+                return 1;
+            }
+            _v3166 = bkr_str_concat(bkr_str_concat("cmd /d /s /c \"", _v3166), "\"");
+        }
+        bkr_i64 _v3213 = process_run_status(_v3166);
+        if ((!bkr_result_is_ok(_v3213))) {
+            bkr_println(bkr_str_concat("Error: failed to execute ", _v3209));
             return 1;
         }
-        bkr_i64 _v3199 = bkr_result_unwrap(_v3198);
-        if (file_exists(_v3190)) {
-            bkr_print(read_file(_v3190));
+        bkr_i64 _v3214 = bkr_result_unwrap(_v3213);
+        if (file_exists(_v3210)) {
+            bkr_print(read_file(_v3210));
         }
-        bkr_println(bkr_str_concat("Result: ", int_to_string(_v3199)));
-        file_remove(_v3189);
-        file_remove(_v3190);
-        return ((bkr_i32)(_v3199));
+        bkr_println(bkr_str_concat("Result: ", int_to_string(_v3214)));
+        file_remove(_v3209);
+        file_remove(_v3210);
+        return ((bkr_i32)(_v3214));
     }
-    if (bkr_str_eq(_v3176, "native")) {
-        bkr_str _v3167 = "";
-        bkr_str _v3168 = "";
+    if (bkr_str_eq(_v3195, "native")) {
+        bkr_str _v3186 = "";
+        bkr_str _v3187 = "";
         bkr_i64 _v1196 = 2;
         while ((_v1196 < _v2526)) {
             bkr_str _v1085 = bkr_arg_at(_v1196);
             if ((bkr_str_eq(_v1085, "-o") && ((_v1196 + 1) < _v2526))) {
-                _v3168 = bkr_arg_at((_v1196 + 1));
+                _v3187 = bkr_arg_at((_v1196 + 1));
                 _v1196 = (_v1196 + 1);
             } else {
-                if (((!starts_with(_v1085, "-")) && (bkr_len((bkr_str)(intptr_t)(_v3167)) == 0))) {
-                    _v3167 = bkr_arg_at(_v1196);
+                if (((!starts_with(_v1085, "-")) && (bkr_len((bkr_str)(intptr_t)(_v3186)) == 0))) {
+                    _v3186 = bkr_arg_at(_v1196);
                 }
             }
             _v1196 = (_v1196 + 1);
         }
-        if (((bkr_len((bkr_str)(intptr_t)(_v3167)) == 0) || (!file_exists(_v3167)))) {
-            bkr_println(bkr_str_concat("Error: input file not found: ", _v3167));
+        if (((bkr_len((bkr_str)(intptr_t)(_v3186)) == 0) || (!file_exists(_v3186)))) {
+            bkr_println(bkr_str_concat("Error: input file not found: ", _v3186));
             return 1;
         }
-        if ((bkr_len((bkr_str)(intptr_t)(_v3168)) == 0)) {
-            _v3168 = substring(_v3167, 0, (bkr_len((bkr_str)(intptr_t)(_v3167)) - 4));
+        if ((bkr_len((bkr_str)(intptr_t)(_v3187)) == 0)) {
+            _v3187 = substring(_v3186, 0, (bkr_len((bkr_str)(intptr_t)(_v3186)) - 4));
         }
-        if ((!_v3166(_v3167, _v3168))) {
+        if ((!_v3185(_v3186, _v3187))) {
             return 1;
         }
         return 0;
     }
-    if (bkr_str_eq(_v3176, "parse")) {
-        bkr_str _v3167 = "";
-        bkr_bool _v3200 = BKR_FALSE;
+    if (bkr_str_eq(_v3195, "parse")) {
+        bkr_str _v3186 = "";
+        bkr_bool _v3215 = BKR_FALSE;
         bkr_i64 _v1196 = 2;
         while ((_v1196 < _v2526)) {
             bkr_str _v1085 = bkr_arg_at(_v1196);
             if (bkr_str_eq(_v1085, "--ast-json")) {
-                _v3200 = BKR_TRUE;
+                _v3215 = BKR_TRUE;
             } else {
-                if (((!starts_with(_v1085, "-")) && (bkr_len((bkr_str)(intptr_t)(_v3167)) == 0))) {
-                    _v3167 = bkr_arg_at(_v1196);
+                if (((!starts_with(_v1085, "-")) && (bkr_len((bkr_str)(intptr_t)(_v3186)) == 0))) {
+                    _v3186 = bkr_arg_at(_v1196);
                 }
             }
             _v1196 = (_v1196 + 1);
         }
-        if (((bkr_len((bkr_str)(intptr_t)(_v3167)) == 0) || (!file_exists(_v3167)))) {
-            bkr_println(bkr_str_concat("Error: input file not found: ", _v3167));
+        if (((bkr_len((bkr_str)(intptr_t)(_v3186)) == 0) || (!file_exists(_v3186)))) {
+            bkr_println(bkr_str_concat("Error: input file not found: ", _v3186));
             return 1;
         }
-        bkr_str _v1236 = read_file(_v3167);
-        bkr_str _v3136 = _v3027(_v1236, _v3014(_v3167));
+        bkr_str _v1236 = read_file(_v3186);
+        bkr_str _v3136 = _v3027(_v1236, _v3014(_v3186));
         _v1214 _v1279 = _v1256(_v3136);
         _v1277 _v1289 = _v1281(_v1279);
         bkr_i64 _v3137 = _v1568(_v1289);
@@ -24825,63 +24918,63 @@ bkr_i32 _v3174(void) {
             bkr_println(_v3096(_v3136, _v1289));
             return 1;
         }
-        if (_v3200) {
+        if (_v3215) {
             bkr_println(_v2093(_v3136, _v3137));
         } else {
             bkr_println(_v2099(_v3136, _v3137));
         }
         return 0;
     }
-    if (((bkr_str_eq(_v3176, "self-host-compile") || bkr_str_eq(_v3176, "compile")) || bkr_str_eq(_v3176, "build"))) {
-        bkr_str _v3167 = "";
-        bkr_str _v3168 = "";
+    if ((bkr_str_eq(_v3195, "self-host-compile") || bkr_str_eq(_v3195, "compile"))) {
+        bkr_str _v3186 = "";
+        bkr_str _v3187 = "";
         bkr_i64 _v1196 = 2;
         while ((_v1196 < _v2526)) {
             bkr_str _v1085 = bkr_arg_at(_v1196);
             if ((bkr_str_eq(_v1085, "-o") && ((_v1196 + 1) < _v2526))) {
-                _v3168 = bkr_arg_at((_v1196 + 1));
+                _v3187 = bkr_arg_at((_v1196 + 1));
                 _v1196 = (_v1196 + 1);
             } else {
-                if (((!starts_with(_v1085, "-")) && (bkr_len((bkr_str)(intptr_t)(_v3167)) == 0))) {
-                    _v3167 = bkr_arg_at(_v1196);
+                if (((!starts_with(_v1085, "-")) && (bkr_len((bkr_str)(intptr_t)(_v3186)) == 0))) {
+                    _v3186 = bkr_arg_at(_v1196);
                 }
             }
             _v1196 = (_v1196 + 1);
         }
-        if (((bkr_len((bkr_str)(intptr_t)(_v3167)) == 0) || (!file_exists(_v3167)))) {
-            bkr_println(bkr_str_concat("Error: input file not found: ", _v3167));
+        if (((bkr_len((bkr_str)(intptr_t)(_v3186)) == 0) || (!file_exists(_v3186)))) {
+            bkr_println(bkr_str_concat("Error: input file not found: ", _v3186));
             return 1;
         }
-        if ((bkr_len((bkr_str)(intptr_t)(_v3168)) == 0)) {
-            _v3168 = bkr_str_concat(_v3167, ".c");
+        if ((bkr_len((bkr_str)(intptr_t)(_v3187)) == 0)) {
+            _v3187 = bkr_str_concat(_v3186, ".c");
         }
-        bkr_str _v1236 = read_file(_v3167);
-        bkr_str _v3146 = _v3131(_v1236, _v3014(_v3167));
-        bkr_bool _v3201 = write_file(_v3168, _v3146);
-        if ((!_v3201)) {
+        bkr_str _v1236 = read_file(_v3186);
+        bkr_str _v3146 = _v3131(_v1236, _v3014(_v3186));
+        bkr_bool _v3216 = write_file(_v3187, _v3146);
+        if ((!_v3216)) {
             return 1;
         }
         return 0;
     }
-    bkr_str _v3167 = bkr_arg_at(1);
-    bkr_str _v3168 = bkr_str_concat(_v3167, ".c");
+    bkr_str _v3186 = bkr_arg_at(1);
+    bkr_str _v3187 = bkr_str_concat(_v3186, ".c");
     bkr_i64 _v1196 = 2;
     while ((_v1196 < _v2526)) {
-        bkr_str _v3202 = bkr_arg_at(_v1196);
-        if ((bkr_str_eq(_v3202, "-o") && ((_v1196 + 1) < _v2526))) {
-            _v3168 = bkr_arg_at((_v1196 + 1));
+        bkr_str _v3217 = bkr_arg_at(_v1196);
+        if ((bkr_str_eq(_v3217, "-o") && ((_v1196 + 1) < _v2526))) {
+            _v3187 = bkr_arg_at((_v1196 + 1));
             _v1196 = (_v1196 + 1);
         }
         _v1196 = (_v1196 + 1);
     }
-    if ((!file_exists(_v3167))) {
-        bkr_println(bkr_str_concat("Error: input file not found: ", _v3167));
+    if ((!file_exists(_v3186))) {
+        bkr_println(bkr_str_concat("Error: input file not found: ", _v3186));
         return 1;
     }
-    bkr_str _v1236 = read_file(_v3167);
-    bkr_str _v3146 = _v3131(_v1236, _v3014(_v3167));
-    bkr_bool _v3201 = write_file(_v3168, _v3146);
-    if ((!_v3201)) {
+    bkr_str _v1236 = read_file(_v3186);
+    bkr_str _v3146 = _v3131(_v1236, _v3014(_v3186));
+    bkr_bool _v3216 = write_file(_v3187, _v3146);
+    if ((!_v3216)) {
         return 1;
     }
     return 0;
@@ -24889,5 +24982,5 @@ bkr_i32 _v3174(void) {
 
 int main(int argc, char** argv) {
     bkr_init_args(argc, argv);
-    return (int)_v3174();
+    return (int)_v3193();
 }

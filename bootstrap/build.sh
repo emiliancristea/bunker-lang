@@ -18,15 +18,18 @@ echo "Compiler: $CC"
 echo "Flags:    $CFLAGS"
 echo "Target:   $OUTPUT"
 
-# Verify checksums if sha256sum is available
+# Verify checksums if sha256sum or shasum is available
 if command -v sha256sum >/dev/null 2>&1; then
     echo "Verifying bootstrap checksums..."
     (cd "$SCRIPT_DIR" && sha256sum -c SHA256SUMS --status || sha256sum -c SHA256SUMS)
+elif command -v shasum >/dev/null 2>&1; then
+    echo "Verifying bootstrap checksums..."
+    (cd "$SCRIPT_DIR" && shasum -a 256 -c SHA256SUMS)
 fi
 
 # Compile Stage 1 bkrc
-"$CC" $CFLAGS "$SCRIPT_DIR/bkrc-stage1.c" -o "$OUTPUT"
+"$CC" $CFLAGS -I "$SCRIPT_DIR" "$SCRIPT_DIR/bkrc-stage1.c" -o "$OUTPUT"
 
 echo "=== Build Successful! ==="
 echo "Bunker compiler binary created at: $OUTPUT"
-echo "Usage: $OUTPUT <input.bkr> -o <output.c>"
+echo "Usage: $OUTPUT <check|run|build|compile|self-host-check> ..."
