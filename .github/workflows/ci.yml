@@ -1591,16 +1591,28 @@ jobs:
         run: |
           bash bootstrap/build.sh
           test -x ./bkrc
-          ./bkrc --help || ./bkrc --version || true
+          ./bkrc check tests/01_basic_math.bkr
+          ./bkrc build tests/01_basic_math.bkr -o ./math
+          result=0
+          ./math || result=$?
+          test "$result" = 42
           echo "Bootstrap C11 build passed on POSIX!"
 
       - name: Build pure Bunker compiler from bootstrap C seed (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          $vsPath = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
-          $vcvars = Join-Path $vsPath "VC\Auxiliary\Build\vcvars64.bat"
-          cmd.exe /c "`"$vcvars`" && bootstrap\build.bat"
-          if (!(Test-Path ".\bkrc.exe")) { exit 1 }
-          cmd.exe /c ".\bkrc.exe || exit /b 0"
-          Write-Output "Bootstrap C11 build passed on Windows!"
+          .\bootstrap\build.bat
+          if ($LASTEXITCODE -ne 0 -or !(Test-Path .\bkrc.exe)) { exit 1 }
+          .\bkrc.exe check tests/01_basic_math.bkr
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          .\bkrc.exe build tests/01_basic_math.bkr -o .\math.exe
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          .\math.exe
+          if ($LASTEXITCODE -ne 42) { exit 1 }
+          exit 0
+
+      - name: Run Windows fixtures and CLI checks with MSVC
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: .\run_tests.ps1 -CompilerPath .\bkrc.exe -CCompiler cl.exe

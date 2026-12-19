@@ -1,0 +1,37 @@
+# Additional C compilation failures on MSVC. Each fixture still runs through the compiler.
+# 194 needs a constant initializer. The other cases use non-ISO expression forms.
+119_enum_payload_match
+122_enum_multi_payload_match
+124_enum_string_payload
+125_result_option_canonical_enum
+128_match_guard
+130_tuple_types
+131_struct_destructuring
+132_try_operator
+135_recoverable_error_conventions
+136_generic_collections_self_host
+137_type_aliases
+140_exhaustive_matches
+144_pattern_type_checking
+148_local_type_inference
+150_call_result_inference
+160_user_defined_enums_adt
+164_user_defined_adt_option_result
+169_typed_vec_complete
+16_kernel_match_block_expr
+170_typed_hashmap_str_keys
+176_struct_update_tuple_struct
+179_expression_blocks
+182_runtime_stdlib_complete
+194_constants_across_modules
+19_kernel_match_binding
+20_kernel_option_basic
+21_kernel_option_if_infer
+223_typed_ast_nodes
+232_arena_resource_drop
+23_kernel_if_expr_block
+265_portable_c_statement_expressions
+266_multi_target_backend_strategy
+294_construct_examples_matrix
+52_kernel_option_match
+88_kernel_unit_enum
