@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Compiler integration
+
+- Combined the Linux native compiler and Bunker test runner with Windows C compilation and execution. The `build` command now creates a host executable with `-o`. Use `compile` to emit C.
+- Regenerated both C stages and the Linux binary seed. The C and native paths produce the same Linux compiler.
+- Added a Windows harness using the shared 309 fixtures and 14 separate CLI checks. The C path records 258 passing fixtures on Linux and Windows Clang, and 223 on MSVC. Linux native execution records 177 of 207.
+- Documented known limitations, the trust boundary and future verification design. Removed local tool settings from the source tree and retained the original MIT notice alongside the dual license.
+
 ### Added
 - **Labeled loops**: `'outer: while/for/loop`, `break 'outer;`, `continue 'outer;` on both backends (`goto` labels in C), with a new `unknown_loop_label` rule. Bare `{ ... }` blocks are accepted as statements.
 - **`\u{H...}` escapes** in strings (written as UTF-8) and character literals (the code point); surrogates and values above U+10FFFF are errors.
